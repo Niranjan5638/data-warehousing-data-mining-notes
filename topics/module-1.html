@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Warehousing and Business Analysis · DWM</title>
+<meta name="description" content="Warehouse concepts, architecture, schemas, ETL, metadata, OLAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-page="module-1">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">DWM<span>.</span>Notes</a>
+    <nav class="topnav">
+      <a href="../index.html">Home</a>
+      <a href="../topics/module-1.html">Module 1</a>
+      <a href="../topics/module-2.html">Module 2</a>
+      <a href="../topics/module-3.html">Module 3</a>
+      <a href="../labs.html">Labs</a>
+      <a href="../sql.html">SQL</a>
+      <a href="../practice.html">Questions</a>
+      <a href="../revision.html">Revision</a>
+    </nav>
+    <div class="searchbox">
+      <input id="search-input" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search">
+      <div class="searchresults" id="search-results"></div>
+    </div>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Contents">
+<div class="side-group">Start</div>
+<a href="../index.html">Dashboard</a>
+<div class="side-group">Module 1 — Data Warehousing and Business Analysis</div>
+<a href="../topics/module-1.html" class="active"><strong>M1 overview</strong></a>
+<a href="../topics/module-1.html#overview">Module 1 — Data Warehousing Foundations</a>
+<a href="../topics/module-1.html#intro">1. Introduction to Data Warehousing</a>
+<a href="../topics/module-1.html#components">2. Components of a Data Warehouse</a>
+<a href="../topics/module-1.html#building">3. Building a Data Warehouse</a>
+<a href="../topics/module-1.html#architecture">4. Data Warehouse Architecture</a>
+<a href="../topics/module-1.html#schemas">5. DBMS Schemas for Decision Support</a>
+<a href="../topics/module-1.html#etl">6. Data Extraction, Cleanup and Transformation Tools</a>
+<a href="../topics/module-1.html#metadata">7. Metadata</a>
+<a href="../topics/module-1.html#reporting">8. Reporting, Query Tools and Applications</a>
+<a href="../topics/module-1.html#olap">9. OLAP and Multidimensional Data Analysis</a>
+<div class="side-group">Module 2 — Data Mining and Preprocessing</div>
+<a href="../topics/module-2.html"><strong>M2 overview</strong></a>
+<a href="../topics/module-2.html#overview">Module 2 — Overview and Roadmap</a>
+<a href="../topics/module-2.html#intro-dm">1. Introduction and Functionalities of Data Mining</a>
+<a href="../topics/module-2.html#preprocessing">2. Data Preprocessing</a>
+<a href="../topics/module-2.html#cleaning">3. Data Cleaning</a>
+<a href="../topics/module-2.html#integration">4. Data Integration and Transformation</a>
+<a href="../topics/module-2.html#reduction">5. Data Reduction</a>
+<a href="../topics/module-2.html#discretization">6. Data Discretization and Concept Hierarchy Generation</a>
+<a href="../topics/module-2.html#dm-architecture">7. Architecture of a Typical Data Mining System</a>
+<a href="../topics/module-2.html#dm-classification">8. Classification of Data Mining Systems</a>
+<a href="../topics/module-2.html#association">9. Association Rule Mining</a>
+<div class="side-group">Module 3 — Classification and Prediction</div>
+<a href="../topics/module-3.html"><strong>M3 overview</strong></a>
+<a href="../topics/module-3.html#overview">Module 3 — Overview and How to Use This Material</a>
+<a href="../topics/module-3.html#intro-classification">1. Introduction: Classification versus Prediction</a>
+<a href="../topics/module-3.html#issues">2. Issues Regarding Classification and Prediction</a>
+<a href="../topics/module-3.html#decision-tree">3. Classification by Decision Tree Induction</a>
+<a href="../topics/module-3.html#bayesian">4. Introduction to Bayesian Classification</a>
+<a href="../topics/module-3.html#rule-based">5. Rule-Based Classification</a>
+<a href="../topics/module-3.html#backprop">6. Classification by Back Propagation</a>
+<a href="../topics/module-3.html#svm">7. Support Vector Machines</a>
+<a href="../topics/module-3.html#associative">8. Associative Classification</a>
+<a href="../topics/module-3.html#lazy">9. Lazy Learners: K-Nearest Neighbour Classification</a>
+<a href="../topics/module-3.html#other-methods">10. Other Classification Methods</a>
+<a href="../topics/module-3.html#prediction">11. Prediction: Regression and Forecasting</a>
+<a href="../topics/module-3.html#accuracy-measures">12. Accuracy and Error Measures</a>
+<a href="../topics/module-3.html#evaluation">13. Evaluating the Accuracy of a Classifier or Predictor</a>
+<a href="../topics/module-3.html#ensembles">14. Ensemble Methods</a>
+<a href="../topics/module-3.html#model-selection">15. Model Selection</a>
+<div class="side-group">Practice &amp; Tools</div>
+<a href="../labs.html">Interactive Labs</a>
+<a href="../sql.html">SQL Playground</a>
+<a href="../practice.html">Question Bank</a>
+<a href="../mock.html">Mock Tests</a>
+<a href="../revision.html">Revision Center</a>
+<a href="../glossary.html">Glossary</a>
+</nav>
+<main>
+<div class="kicker">Module 1</div>
+<h1>Data Warehousing and Business Analysis</h1>
+<p class="lede">Warehouse concepts, architecture, schemas, ETL, metadata, OLAP.</p>
+<label class="chapter-check"><input type="checkbox" data-complete="topic-module-1" aria-label="Mark this module complete"><span class="cc-text">Mark this module complete</span></label>
+<h2 id="overview">Module 1 — Data Warehousing Foundations</h2>
+
+<p>This module builds the conceptual and structural base for everything that follows. By the end of it you should be able to define a data warehouse and defend the definition characteristic by characteristic, describe every component in the pipeline from source system to dashboard, explain how a warehouse is built over its lifecycle, draw the standard architectures from memory, model a star and a snowflake schema in SQL, reason about ETL and data quality, describe metadata and lineage, design a reporting layer, and perform the five OLAP operations on a cube by hand. Every topic carries a fully worked numerical or SQL example, because examiners in this subject test the mechanics, not the vocabulary.</p>
+
+<div class="box why"><span class="box-label">Why it matters</span><p>An organisation's transactional systems are built to record events correctly, one event at a time. Its analytical questions — "which region's margin fell last quarter and why" — are answered by aggregating millions of those events across years, products and channels. A single database cannot do both jobs well. The data warehouse is the engineering answer to that split, and roughly 70–80% of the effort in any analytics programme is spent on the plumbing this module describes rather than on the modelling or the charts.</p></div>
+
+<h2 id="intro">1. Introduction to Data Warehousing</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Define a data warehouse and explain each of its four defining characteristics with an example.</li>
+<li>Distinguish operational (OLTP) from analytical (OLAP) processing across at least ten dimensions.</li>
+<li>Explain why operational databases cannot serve analytical workloads, and quantify the cost of forcing them to.</li>
+<li>State the advantages, disadvantages and typical application areas of warehousing.</li>
+</ul>
+
+<h3>1.1 The problem that created the warehouse</h3>
+
+<p>Consider a mid-sized Indian retail bank in 1995. It had a core banking system on a mainframe in Mumbai, a credit-card system on a mid-range machine in Chennai, an ATM switch logging to flat files, and a branch-level loan system that had been written in-house. Each system was tuned for a narrow operational job: post a debit, authorise a card, dispense cash, record a sanction. Each had its own definition of a customer — the core banking system identified a customer by <code>CIF_NO</code>, the card system by <code>CARD_MEMBER_ID</code>, the loan system by <code>APPLICANT_CODE</code>. The same person could exist four times with four spellings of the name, two dates of birth and three addresses.</p>
+
+<p>Now the head of retail banking asks a simple question: <em>what is the total relationship value of customers who hold a savings account, a credit card and a home loan, by branch, over the last five years?</em> Answering it requires (a) reconciling identities across four systems, (b) joining transaction histories that live in four places, (c) aggregating five years of data, and (d) doing all of this without slowing the core banking system during the 11 a.m. salary-credit peak. No single operational system can answer it, and running the query against production would be reckless.</p>
+
+<p>Between roughly 1985 and 1995 the industry tried several workarounds. The first was <strong>reporting off the production database</strong>, which worked until the reports began to compete with transactions for locks and I/O. The second was <strong>extract programs</strong> — each department wrote its own COBOL or shell job to pull a copy of the data it needed, producing a sprawl of inconsistent departmental extracts. The third was <strong>decision support systems</strong> reading read-only replicas, which solved the contention problem but not the consistency problem. The data warehouse, formalised most influentially by Bill Inmon in the early 1990s, replaced all three with one integrated, subject-oriented, historical, read-mostly store fed by controlled ETL processes.</p>
+
+<div class="box def"><span class="box-label">Definition</span><p>A <strong>data warehouse</strong> is a subject-oriented, integrated, time-variant and non-volatile collection of data in support of management's decision-making process. In Inmon's architectural sense it is also <em>enterprise-wide</em> and <em>atomic</em> — the single, normalised, granular source of record from which dependent data marts are derived. A looser but common usage calls any large analytical store a warehouse, including dimensional stores built with Kimball's approach; for examination purposes, quote the four characteristics and then state which architectural school you are following.</p></div>
+
+<h3>1.2 The four characteristics, one at a time</h3>
+
+<h4>(a) Subject-oriented</h4>
+
+<p>The warehouse is organised around the subjects the business analyses — customer, product, sales, supplier, account, claim — rather than around the applications that generate the data. An operational system is application-oriented: the loan system contains only loan data, the card system only card data, and neither contains a coherent view of a customer. The warehouse deliberately discards data that has no analytical use (for example, the internal audit-trail columns of the loan system) and deliberately brings together data from many applications that share a subject.</p>
+
+<p>In our bank, a <em>Customer</em> subject area would hold one row per real person or entity, with demographic attributes, contact history, relationship flags (has savings, has card, has loan), risk classification and lifetime value — sourced from four systems and merged. A <em>Sales</em> subject area holds transactions across channels. Note the practical consequence: subject orientation is what makes the identity-resolution problem explicit. In the operational world nobody needed to know that CIF 88213 and CARD_MEMBER_ID 4471 are the same person; in the warehouse somebody must decide.</p>
+
+<h4>(b) Integrated</h4>
+
+<p>Integration means the warehouse stores data in a single, consistent encoding, naming and unit convention. Source systems differ in every one of these. Typical integration rules in an Indian context:</p>
+
+<ul>
+<li><strong>Naming:</strong> <code>CUST_NO</code>, <code>CUSTOMER_ID</code>, <code>PARTY_CODE</code> all become <code>customer_key</code>.</li>
+<li><strong>Codes:</strong> gender coded as <code>M/F</code> in one system, <code>1/2</code> in another, <code>MALE/FEMALE</code> in a third, with <code>U</code> for unknown — all mapped to a single domain <code>{M, F, U}</code>.</li>
+<li><strong>Units:</strong> amounts in paise in one system and rupees in another; weights in grams versus kilograms; distances in kilometres versus miles.</li>
+<li><strong>Currency:</strong> the card system stores USD for international transactions, the core system INR — the warehouse must convert to a reporting currency at a documented rate.</li>
+<li><strong>Calendar:</strong> the finance system uses the Indian financial year (April–March), the sales system the calendar year. The warehouse carries both, keyed off a date dimension.</li>
+<li><strong>Semantics:</strong> "revenue" in the sales system is gross of returns; in finance it is net. The warehouse must define one and document it.</li>
+</ul>
+
+<p>Integration is the single most expensive characteristic in practice, and it is where most project overruns originate. It is also the characteristic that a departmental extract can never provide, which is why "we already have the data in Excel" is not a counter-argument.</p>
+
+<h4>(c) Time-variant</h4>
+
+<p>Operational systems store the present. The warehouse stores a long series of consistent snapshots, and every piece of data carries a time reference. Three concrete consequences:</p>
+
+<ul>
+<li><strong>Long horizon.</strong> Operational data may be purged after 90 days; the warehouse holds 5–10 years, because trend analysis needs it.</li>
+<li><strong>Time as a key.</strong> Every fact row carries a date key; every dimension row carries effective and expiry dates if it is historised.</li>
+<li><strong>Point-in-time correctness.</strong> A query for "sales in March 2024" must return what March 2024 looked like then, not what the current product hierarchy says. This is exactly what slowly changing dimensions (Section 5) exist to protect.</li>
+</ul>
+
+<p>Time variance is also why the warehouse is loaded in <em>snapshots</em> rather than continuously updated: a monthly snapshot of account balances lets you ask "how many accounts were dormant at the end of each month" — a question no current-state table can answer.</p>
+
+<h4>(d) Non-volatile</h4>
+
+<p>Once loaded, data is not updated or deleted in the course of normal operation; it is only queried, and new data is appended. There is no online update path from users, no locking contention between a report and a transaction, and therefore a much simpler concurrency model. Corrections happen as controlled, audited reloads of a partition, not as row-level UPDATEs by users.</p>
+
+<p>Note the important qualification: <em>non-volatile does not mean immutable</em>. Dimensions change (that is what SCD handling is for), late-arriving facts are inserted, and bad data is restated. What non-volatility rules out is the transactional pattern of many users continuously mutating the same rows.</p>
+
+<div class="box example"><span class="box-label">Worked example — integration of customer records across three banking systems</span>
+<p><strong>Given.</strong> A bank extracts customer records from three source systems for the Customer subject area:</p>
+<ul>
+<li>Core banking (CBS): 4,80,000 records</li>
+<li>Legacy branch loan system: 1,20,000 records</li>
+<li>Credit card system: 2,10,000 records</li>
+</ul>
+<p><strong>Step 1 — total extracted.</strong> \( N_{ext} = 4{,}80{,}000 + 1{,}20{,}000 + 2{,}10{,}000 = 8{,}10{,}000 \).</p>
+<p><strong>Step 2 — exact duplicates.</strong> Records matching on PAN (the Income Tax identity) are the same person. The match finds 62,000 redundant rows. Remaining: \( 8{,}10{,}000 - 62{,}000 = 7{,}48{,}000 \).</p>
+<p><strong>Step 3 — fuzzy duplicates.</strong> Records with no PAN are matched on (normalised name, date of birth, PIN code) using a similarity threshold. 18,000 further duplicates are merged. Remaining: \( 7{,}48{,}000 - 18{,}000 = 7{,}30{,}000 \).</p>
+<p><strong>Step 4 — rejected rows.</strong> 9,000 records have a PIN code that fails the six-digit validation rule and are routed to a quarantine table for manual correction; they are not loaded. Loaded: \( 7{,}30{,}000 - 9{,}000 = 7{,}21{,}000 \).</p>
+<p><strong>Result and interpretation.</strong> 7,21,000 unique customers. The compression is \( \frac{89{,}000}{8{,}10{,}000} = 10.99\% \). Reporting on the raw extracts without this step would have overstated the customer base by about 11%, and — more damagingly — would have counted a single high-value customer's spend as three separate customers, corrupting any per-customer metric. The 9,000 quarantined rows represent a data-quality backlog of \( \frac{9{,}000}{7{,}30{,}000} = 1.23\% \), which the data steward must clear before the next cycle.</p>
+</div>
+
+<h3>1.3 Operational versus analytical databases</h3>
+
+<p>The two workloads are different in kind, not degree. An operational query touches a handful of rows by a known key; an analytical query touches a large fraction of the rows to produce a small aggregate. Once you internalise this, every row of the table below follows from it.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Dimension</th><th>Operational (OLTP)</th><th>Analytical (OLAP / warehouse)</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Run the day-to-day business; record events</td><td>Support decision-making; explain events</td></tr>
+<tr><td>Typical user</td><td>Clerk, teller, order-entry operator, application</td><td>Analyst, manager, data scientist, regulator</td></tr>
+<tr><td>Workload unit</td><td>Short, atomic transaction</td><td>Long, set-based aggregate query</td></tr>
+<tr><td>Rows touched per request</td><td>Tens</td><td>Millions to billions</td></tr>
+<tr><td>Operations mix</td><td>Insert/update/delete dominant, reads by key</td><td>Read dominant, bulk append; almost no row updates</td></tr>
+<tr><td>Data currency</td><td>Current, sub-second freshness</td><td>Historical, hours to a day of latency is normal</td></tr>
+<tr><td>Data volume per record</td><td>Small, many rows per unit of business</td><td>Large, denormalised, redundant by design</td></tr>
+<tr><td>Schema design</td><td>Normalised (3NF/BCNF) to avoid update anomalies</td><td>Dimensional (star/snowflake) to minimise joins</td></tr>
+<tr><td>Indexing strategy</td><td>B-tree / hash on primary and selective keys</td><td>Bitmap, column-store, partition pruning, materialised aggregates</td></tr>
+<tr><td>Concurrency</td><td>Thousands of simultaneous writers; locking matters</td><td>Dozens of concurrent readers; MVCC/snapshot isolation</td></tr>
+<tr><td>Optimiser target</td><td>Minimise response time for one row</td><td>Minimise total I/O for a scan-and-aggregate</td></tr>
+<tr><td>Backup / recovery</td><td>Point-in-time, strict, frequent</td><td>Partition reload acceptable; often derived and rebuildable</td></tr>
+<tr><td>Redundancy</td><td>Deliberately removed</td><td>Deliberately introduced (denormalisation, pre-aggregation)</td></tr>
+<tr><td>Size</td><td>Gigabytes</td><td>Terabytes to petabytes</td></tr>
+<tr><td>Success metric</td><td>Transactions per second, latency in milliseconds</td><td>Query throughput, freshness, answer accuracy</td></tr>
+</tbody></table></div>
+
+<h3>1.4 Why one database cannot do both</h3>
+
+<p>The conflict is mechanical. A normalised OLTP schema spreads one sale across an order header, five order lines, a customer row and three product rows. Answering "revenue by category by month" therefore needs many joins over a large fraction of the data. On an OLTP system that query is slow, and worse, it is <em>hostile</em>: it holds shared locks and floods the buffer cache, evicting the pages that the tellers need. Adding an index to speed the report slows every insert. Adding a column store or pre-aggregate to speed the report violates the normalisation that protects data integrity. The two goals pull the physical design in opposite directions, so the industry separated them.</p>
+
+<div class="box example"><span class="box-label">Worked example — sizing a retail sales fact table</span>
+<p><strong>Given.</strong> A grocery chain with 100 stores. Each store records an average of 1,000 sales line items per day. The warehouse must retain 3 years of history (1,095 days). The grain of the fact table is one row per line item on a receipt.</p>
+<p><strong>Step 1 — row count.</strong> Rows per day \( = 100 \times 1{,}000 = 1{,}00{,}000 \). Over the retention period:
+\[ N = 1{,}00{,}000 \times 1{,}095 = 10{,}95{,}00{,}000 \text{ rows} \approx 10.95 \text{ crore} \]</p>
+<p><strong>Step 2 — row width.</strong> Five surrogate keys at 4 bytes each (date, product, store, customer, promotion) \( = 20 \) bytes. Two small integers (line number, quantity) \( = 8 \) bytes. Three measures at 8 bytes each (unit price, discount amount, net sales amount) \( = 24 \) bytes. One measure at 4 bytes (cost) \( = 4 \) bytes. Total \( w = 20 + 8 + 24 + 4 = 56 \) bytes.</p>
+<p><strong>Step 3 — raw size.</strong> \( S_{raw} = 10{,}95{,}00{,}000 \times 56 = 6{,}13{,}20{,}00{,}000 \) bytes. Converting: \( \frac{6.132 \times 10^{9}}{1024^{3}} = 5.71 \) GB.</p>
+<p><strong>Step 4 — with index and compression overhead.</strong> Allow 25% for bitmap indexes and fill factor: \( S = 5.71 \times 1.25 = 7.14 \) GB. If the warehouse also keeps 12 monthly aggregate tables at 1/50th the row count each, add \( 5.71 \times \frac{12}{50} = 1.37 \) GB, giving a total of about 8.5 GB for this one fact table.</p>
+<p><strong>Interpretation.</strong> This is the arithmetic an interviewer wants when they ask "how big is your warehouse". Note that the grain decision drives everything: at receipt-header grain the row count falls by roughly the average basket size (say 12), to under one crore rows, but the analysis "which SKU sells best" becomes impossible. Grain is chosen by the finest question you must answer, never by storage convenience.</p>
+</div>
+
+<h3>1.5 Advantages and disadvantages</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Advantages</th><th>Disadvantages / costs</th></tr></thead>
+<tbody>
+<tr><td>One trusted, integrated version of the truth across departments</td><td>High capital cost — licences, hardware, storage, and above all skilled people</td></tr>
+<tr><td>Analytical queries never contend with production transactions</td><td>Data is stale by the load latency; not suitable for real-time operational decisions without extra machinery</td></tr>
+<tr><td>Long history enables trend, seasonality and cohort analysis</td><td>Long build time — 6 to 24 months before the first trustworthy report</td></tr>
+<tr><td>Consistent definitions (single "revenue", single "active customer")</td><td>Integration effort is underestimated almost universally; 60–80% of build effort sits in ETL</td></tr>
+<tr><td>Historical snapshots permit point-in-time and regulatory reporting</td><td>Requires ongoing data governance; without it the warehouse decays into a second silo</td></tr>
+<tr><td>Frees the production system from reporting load, extending its life</td><td>Organisational resistance: departments defend their own extracts and numbers</td></tr>
+<tr><td>Foundation for BI, dashboards, data mining and machine learning</td><td>Security and privacy surface expands — one store now holds all customer data</td></tr>
+<tr><td>Enables self-service analytics and reduces ad hoc IT report requests</td><td>Benefits are indirect and hard to attribute, so ROI cases are often contested</td></tr>
+</tbody></table></div>
+
+<h3>1.6 Application areas</h3>
+
+<ul>
+<li><strong>Banking:</strong> customer profitability, NPA and delinquency analysis, Basel/IFRS-9 regulatory reporting, fraud pattern detection, cross-sell targeting.</li>
+<li><strong>Retail:</strong> basket affinity ("market basket"), category and store P&amp;L, inventory ageing, promotion effectiveness, shrinkage analysis.</li>
+<li><strong>Telecom:</strong> ARPU by circle and plan, churn prediction, network-quality correlation with complaints, revenue assurance.</li>
+<li><strong>E-commerce:</strong> funnel conversion, cohort retention, seller scorecards, returns and refund analysis, pricing elasticity.</li>
+<li><strong>Healthcare:</strong> length-of-stay and readmission analysis, clinical outcome by protocol, insurance-claim turnaround, drug utilisation.</li>
+<li><strong>Insurance and government:</strong> claims triage, actuarial experience studies, scheme-beneficiary analytics, audit and compliance.</li>
+</ul>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"A data warehouse is just a big database."</em> It is a database plus a governed integration pipeline, a definition layer, a history policy and a delivery layer. The database is the smallest part.</li>
+<li><em>"The warehouse is a copy, so it is redundant."</em> The copy is the point: it is a deliberate, governed, time-stamped copy that decouples two incompatible workloads.</li>
+<li><em>"Non-volatile means we never correct data."</em> Corrections are controlled reloads; what is forbidden is transactional row-by-row mutation by users.</li>
+<li><em>"A data lake replaces the warehouse."</em> A lake stores raw data cheaply in any format; a warehouse imposes schema, semantics and quality. Most mature organisations run both.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Do not confuse <strong>subject-oriented</strong> with <strong>integrated</strong>. Subject orientation is about <em>what</em> is stored (customer, product, sales, not "the loan application module"); integration is about <em>how</em> it is stored consistently (one code for gender, one currency, one definition of revenue). Answers that swap these lose marks. Second trap: the four characteristics are frequently asked as "explain with examples" — a definition with no example typically earns half marks.</p></div>
+
+<h3>Exam points to remember</h3>
+<ol>
+<li>Memorise the definition verbatim, then unpack it: subject-oriented, integrated, time-variant, non-volatile.</li>
+<li>Be ready to give the OLTP/OLAP table with at least eight dimensions and one sentence of justification each.</li>
+<li>Know that grain is chosen by the finest required question, and that it drives fact-table size.</li>
+<li>Be able to state three reasons an operational system must not be used for analytics: contention, schema shape, history retention.</li>
+</ol>
+<h2 id="components">2. Components of a Data Warehouse</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Name and sequence every component from source system to end-user application.</li>
+<li>State precisely what data flows between each pair of adjacent components, and in what form.</li>
+<li>Explain why a staging area is architecturally necessary even though it holds no "final" data.</li>
+<li>Size an ETL pipeline against a load window, and identify which stage becomes the bottleneck first.</li>
+</ul>
+
+<h3>2.1 The pipeline in one picture</h3>
+
+<p>Read the following top to bottom; each arrow carries a described payload, and that description is what distinguishes a good answer from a list of nouns.</p>
+
+<pre>  ┌──────────────────────────────────────────────────────────────────┐
+  │ SOURCE SYSTEMS                                                   │
+  │  CBS (Oracle)   POS (SQL Server)   CRM (SaaS API)   Logs (files) │
+  └───────────┬──────────┬─────────────────┬──────────────┬──────────┘
+              │          │                 │              │
+              ▼          ▼                 ▼              ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ EXTRACTION LAYER                                                 │
+  │  full dump | incremental (timestamp / sequence / CDC / triggers) │
+  │  out: raw, unmodified, source-shaped rows + control metadata     │
+  └───────────────────────────┬──────────────────────────────────────┘
+                              ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ STAGING AREA  (transient, same shape as source, no constraints)  │
+  │  landing tables | reject/quarantine tables | restart checkpoints │
+  └───────────────────────────┬──────────────────────────────────────┘
+                              ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ TRANSFORMATION (clean, conform, derive, deduplicate, surrogate   │
+  │ key lookup, SCD handling) → LOAD into the warehouse              │
+  └───────────────────────────┬──────────────────────────────────────┘
+                              ▼
+  ┌───────────────────────────┴──────────────────────────────────────┐
+  │ CORE DATA WAREHOUSE  (atomic, normalised or dimensional, history)│
+  │  fact tables | dimension tables | aggregates | partitions        │
+  └───────┬───────────────────────────────┬──────────────────────────┘
+          ▼                               ▼
+  ┌───────────────────┐          ┌──────────────────────────────────┐
+  │ DEPENDENT DATA    │          │ METADATA REPOSITORY (cross-cuts   │
+  │ MARTS             │          │ every box: technical, business,   │
+  │ (dept-specific,   │          │ operational) + data lineage graph │
+  │  star schemas)    │          └──────────────────────────────────┘
+  └─────────┬─────────┘
+            ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ OLAP SERVER  (MOLAP cube / ROLAP views / HOLAP)                  │
+  │  pre-computed cuboids, hierarchies, MDX or SQL access            │
+  └───────────────────────────┬──────────────────────────────────────┘
+                              ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ REPORTING & BI  |  AD HOC QUERY  |  DASHBOARDS  |  DATA MINING   │
+  │  scheduled reports, parameterised queries, scorecards, models    │
+  └───────────────────────────┬──────────────────────────────────────┘
+                              ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ END-USER APPLICATIONS  (web portal, mobile app, Excel/Power BI,  │
+  │  embedded analytics in an operational app, regulatory filings)   │
+  └──────────────────────────────────────────────────────────────────┘</pre>
+
+<h3>2.2 Component by component, with the payload that crosses each boundary</h3>
+
+<h4>Source systems</h4>
+<p>Anything that originates data of analytical interest: ERP, core banking, point-of-sale, CRM, the web/mobile application's event stream, call-centre logs, flat files from partners, and increasingly message queues such as Kafka. Two properties matter for design. First, the <strong>extraction interface</strong> each source offers — a database you can read, an API with rate limits, or only a nightly file drop. Second, the <strong>ownership</strong> of the source: the warehouse team rarely controls the source schema, so any upstream change is a latent breakage.</p>
+<p><em>What leaves a source system:</em> raw rows, in the source's own shape, plus whatever change indicator the source can provide (a <code>last_modified</code> timestamp, a monotonically increasing sequence, a log position, or nothing at all).</p>
+
+<h4>Extraction</h4>
+<p>The process of pulling that data out. The choice of method determines freshness, source impact and cost: full extraction is simple but heavy; incremental extraction by timestamp is cheap but misses hard deletes; log-based change data capture is precise but requires access to the source's transaction log. Section 6 treats these in detail.</p>
+<p><em>What leaves extraction:</em> files or staging rows, byte-for-byte faithful to the source, with control columns added — extract timestamp, source system identifier, batch identifier, file name and row sequence — so that a failed run can be restarted and a loaded row can be traced back.</p>
+
+<h4>Staging area</h4>
+<p>A set of tables (or files) in the warehouse's own database that look like the sources and carry no business rules. It exists for four reasons, and you should be able to recite them:</p>
+<ol>
+<li><strong>Decoupling.</strong> The extract can finish at 2 a.m. and the transform run at 3 a.m.; if the transform fails, the source does not have to be re-read.</li>
+<li><strong>Restartability and audit.</strong> The landed data is the evidence of what the source actually sent. When a number is disputed, you compare the report to staging, not to the source.</li>
+<li><strong>Set-based transformation.</strong> Joins and sorts run far faster inside a database than in a streaming program, so landing first then transforming in SQL is the efficient pattern.</li>
+<li><strong>Isolation of failure.</strong> Rows failing validation are moved to reject tables without aborting the batch, giving a clean data-quality backlog.</li>
+</ol>
+<p><em>What leaves staging:</em> rows that have been through at least the first pass of validation, plus a reject set with reasons.</p>
+
+<h4>ETL / transformation</h4>
+<p>The logic layer: cleaning, conforming, deduplicating, deriving, key-looking-up and historising. In a modern ELT variant the transformation happens after loading raw data into the warehouse using its own compute. The essential point for architecture questions is that this is where <em>business rules</em> live and nowhere else — if a rule is applied in the reporting tool instead, two reports will eventually disagree.</p>
+<p><em>What leaves ETL:</em> conformed dimension rows with surrogate keys assigned, fact rows carrying those surrogate keys and resolved measures, and a batch audit record (rows read, inserted, updated, rejected, start/end time).</p>
+
+<h4>Core data storage (the warehouse itself)</h4>
+<p>The atomic store: fact and dimension tables (or normalised tables in the Inmon style), partitioned by date, with history retained per policy, plus derived aggregate tables. This is the component that must be backed up, secured and governed; everything downstream should be rebuildable from it.</p>
+
+<h4>Metadata repository</h4>
+<p>Not a stage in the flow but a layer that cross-cuts all of them: technical metadata (schemas, data types, keys, partitioning), business metadata (definitions, owners, hierarchies, calculation rules), and operational metadata (run times, row counts, failures, data-quality scores). Section 7 treats it fully. Architecturally, the repository is what turns a pipeline into a governed system — without it, nobody can answer "where did this number come from".</p>
+
+<h4>Data marts</h4>
+<p>Subject- or department-scoped subsets, usually dimensional, tuned for a specific community of users. A <strong>dependent</strong> mart is fed from the core warehouse and is the recommended pattern because it inherits consistency; an <strong>independent</strong> mart is fed directly from sources and recreates the silo problem. Marts are where most users actually work.</p>
+
+<h4>OLAP server</h4>
+<p>Presents the data multidimensionally: it holds cubes or cube-like views, pre-computes aggregates, understands hierarchies (year → quarter → month → day), and answers slice/dice/pivot requests without re-scanning base tables. MOLAP stores a proprietary cube, ROLAP generates SQL against relational tables, HOLAP mixes the two (Section 9).</p>
+
+<h4>Reporting, query and analysis tools</h4>
+<p>Scheduled reports, parameterised reports, ad hoc SQL or semantic-layer query, dashboards, and statistical/mining tools. These consume the warehouse through the OLAP server or a semantic layer, never by hand-coding joins against base tables in production.</p>
+
+<h4>End-user applications</h4>
+<p>The delivery surface: a BI portal, a mobile scorecard, an Excel pivot connected to a cube, embedded analytics inside the CRM, or an automated regulatory filing. This is the only component the business sees, which is why the whole architecture is judged by it.</p>
+
+<div class="box example"><span class="box-label">Worked example — sizing an ETL pipeline against a nightly load window</span>
+<p><strong>Given.</strong> A telecom operator's warehouse loads nightly between 23:30 and 05:00 — a window of 5.5 hours \( = 5.5 \times 3{,}600 = 19{,}800 \) seconds. Per night it must process 45,00,000 changed or new rows (call detail records plus prepaid recharges plus inventory movements).</p>
+<p><strong>Stage throughputs.</strong> The slowest of four parallel extracts delivers 1,500 rows/s. The transformation stage is single-threaded at 2,500 rows/s. The bulk loader achieves 8,000 rows/s.</p>
+<p><strong>Step 1 — extract.</strong> \( t_{ext} = \dfrac{45{,}00{,}000}{1{,}500} = 3{,}000 \) s \( = 50.0 \) min.</p>
+<p><strong>Step 2 — transform.</strong> \( t_{tr} = \dfrac{45{,}00{,}000}{2{,}500} = 1{,}800 \) s \( = 30.0 \) min.</p>
+<p><strong>Step 3 — load.</strong> \( t_{ld} = \dfrac{45{,}00{,}000}{8{,}000} = 562.5 \) s \( \approx 9.4 \) min.</p>
+<p><strong>Step 4 — end-to-end time.</strong> Because the stages are sequential in a classic ETL pipeline:
+\[ T = t_{ext} + t_{tr} + t_{ld} = 3{,}000 + 1{,}800 + 562.5 = 5{,}362.5 \text{ s} \approx 89.4 \text{ min} \]</p>
+<p><strong>Step 5 — window utilisation.</strong> \( U = \dfrac{5{,}362.5}{19{,}800} = 27.1\% \). Comfortable, with a slack of 14,437.5 s (about 4 hours).</p>
+<p><strong>Step 6 — the growth question.</strong> Traffic grows threefold. New volume 1,35,00,000 rows, so \( T' = 3 \times 5{,}362.5 = 16{,}087.5 \) s \( \approx 4 \) h \( 28 \) min, and \( U' = \dfrac{16{,}087.5}{19{,}800} = 81.3\% \).</p>
+<p><strong>Interpretation.</strong> At 81% utilisation the pipeline has no headroom for a retry after failure, and any single slow night breaches the 05:00 deadline. The correct fix is identified by the ratio, not by guesswork: transformation at 2,500 rows/s is the bottleneck (it would take 3 h 0 min alone at triple volume). Parallelising the transform into four partitions raises effective throughput to about 9,000 rows/s, giving \( t'_{tr} = \frac{1{,}35{,}00{,}000}{9{,}000} = 1{,}500 \) s, and total \( T'' = 9{,}000 + 1{,}500 + 1{,}688 = 12{,}188 \) s \( = 3 \) h \( 23 \) min, utilisation \( 61.6\% \). A cheaper alternative — widening the window by moving the start to 22:00 — buys only 5,400 s and does not solve the trend.</p>
+</div>
+
+<h3>2.3 Component responsibilities at a glance</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Component</th><th>Owns</th><th>Fails if…</th><th>Typical technology</th></tr></thead>
+<tbody>
+<tr><td>Source systems</td><td>Accuracy of the event as recorded</td><td>schema changes silently, or no change indicator exists</td><td>ERP, core banking, POS, CRM, APIs, files</td></tr>
+<tr><td>Extraction</td><td>Completeness of the pull</td><td>hard deletes missed, or partial extract not detected</td><td>SQL extracts, CDC tools, file transfer, Kafka</td></tr>
+<tr><td>Staging</td><td>Faithful landing and restart points</td><td>space exhausted, or no reject path so batches abort</td><td>Database tables, object storage, Parquet files</td></tr>
+<tr><td>ETL/transform</td><td>Business rules and quality</td><td>rules coded in the report instead of here</td><td>SQL, stored procedures, Informatica, Talend, dbt, Spark</td></tr>
+<tr><td>Core storage</td><td>Single source of truth, history</td><td>no partitioning, so queries scan everything</td><td>Snowflake, BigQuery, Redshift, Teradata, Oracle, Synapse</td></tr>
+<tr><td>Metadata</td><td>Meaning, lineage, operations</td><td>absent — then nobody trusts or can trace a number</td><td>Data catalogs, ETL repositories, information schema</td></tr>
+<tr><td>Data marts</td><td>Departmental usability</td><td>built independently, so definitions diverge</td><td>Dimensional schemas, semantic models</td></tr>
+<tr><td>OLAP server</td><td>Fast multidimensional access</td><td>cube not refreshed, or stale aggregates served</td><td>SSAS, Essbase, AtScale, ClickHouse, Druid</td></tr>
+<tr><td>Reporting/BI</td><td>Presentation and correctness of display</td><td>calculations re-implemented per report</td><td>Power BI, Tableau, Looker, Metabase, Excel</td></tr>
+<tr><td>End-user apps</td><td>Adoption and decision use</td><td>latency or complexity drives users back to spreadsheets</td><td>Portals, mobile apps, embedded analytics</td></tr>
+</tbody></table></div>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"Staging is a waste of disk; transform in flight."</em> Then a failed load means re-extracting from production, and you lose the audit trail of what the source sent.</li>
+<li><em>"The OLAP server is the warehouse."</em> A cube is a performance cache. Delete it and the warehouse still exists; delete the warehouse and the cube has no source.</li>
+<li><em>"Metadata is documentation, written at the end."</em> Operational metadata is produced by the pipeline itself and is the only way to detect that last night's load silently loaded zero rows.</li>
+<li><em>"Data marts are old-fashioned."</em> They persist as semantic models and department-specific star schemas; the discipline that matters is that they be <em>dependent</em>.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Questions that ask you to "draw the components of a data warehouse" expect arrows with labels. An unlabelled box diagram typically loses half the marks. Label each arrow with the payload: "raw rows + control columns", "conformed dimensions with surrogate keys", "pre-aggregated cuboids". Also remember that the <em>metadata repository is not in the linear flow</em> — draw it as a vertical band on the right touching every stage.</p></div>
+<h2 id="building">3. Building a Data Warehouse</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>List the ten lifecycle stages in order and state the deliverable of each.</li>
+<li>Explain why requirements are gathered as <em>business questions</em> rather than as report specifications.</li>
+<li>Distinguish the Kimball (dimensional, bottom-up) and Inmon (normalised, top-down) build strategies, and say when each is appropriate.</li>
+<li>Compute project effort, cost, schedule and payback for a warehouse programme.</li>
+</ul>
+
+<h3>3.1 The lifecycle, stage by stage</h3>
+
+<p>A data warehouse is built in iterations, not in one pass. The stages below describe one iteration — typically 3 to 6 months for a first release — and the same stages repeat for each subsequent release. Each stage is illustrated with a running retail example: a grocery chain, "Sahyadri Fresh", with 100 stores, wanting to understand category performance and promotion effectiveness.</p>
+
+<h4>Stage 1 — Requirements analysis</h4>
+<p><em>Deliverable:</em> a prioritised set of business questions, a capability gap statement, and a business case.</p>
+<p>Requirements for a warehouse are not "I want a report with these columns". They are questions the business cannot currently answer. The technique is to interview business sponsors and ask what decisions they make, what they would do differently with better information, and what the consequence of a wrong number is. The output is a matrix of question, user, decision supported, frequency, and current pain.</p>
+<p><em>Retail example.</em> The category manager says: "I cannot tell whether the 3-for-2 promotion on staples increased category profit or just pulled forward sales that would have happened anyway." This single question determines that the warehouse needs promotion as a dimension, unit cost as a measure, a daily grain (to see pull-forward), and at least two years of history for a like-for-like baseline. Note how much design falls out of one honest question.</p>
+
+<h4>Stage 2 — Data profiling and feasibility assessment</h4>
+<p><em>Deliverable:</em> a data profile report per source, a source-to-target gap list, and a revised scope.</p>
+<p>Before designing anything, measure the data you actually have: row counts, null rates, distinct-value counts, min/max, referential-orphan counts, and format violations. Profiling routinely kills or reshapes a requirement. <em>Retail example:</em> profiling the POS feed reveals that 14% of line items have a null <code>customer_id</code> because the loyalty card was not swiped; the planned "customer segment performance" analysis is therefore feasible for only 86% of sales, and the requirement is reworded to state that limitation explicitly rather than discovering it after go-live.</p>
+
+<h4>Stage 3 — Architecture and technology selection</h4>
+<p><em>Deliverable:</em> an architecture document (tiers, tools, sizing, security model) and a project plan.</p>
+<p>Decide the tier structure (Section 4), whether the platform is on-premises, cloud or hybrid, which database engine, which ETL tool, which BI tool, and how security and masking will work. Size storage from grain and row counts (Section 1's arithmetic) and size the load window from throughput (Section 2's arithmetic). <em>Retail example:</em> the chain chooses a cloud columnar warehouse because the seasonal peak — Diwali week — multiplies daily volume by roughly 4× and elasticity is worth more than the discount on reserved on-premises hardware.</p>
+
+<h4>Stage 4 — Dimensional modelling / data design</h4>
+<p><em>Deliverable:</em> the bus matrix, the dimensional model (fact and dimension tables with grain statements), and the source-to-target mapping.</p>
+<p>The <strong>bus matrix</strong> is the central design artefact: rows are business processes (sales, inventory snapshot, promotion, returns), columns are conformed dimensions (date, product, store, customer, promotion, employee), and a tick marks that a process uses that dimension. It is the tool that prevents two marts from defining "product" differently. <em>Retail example:</em> the matrix shows that both the Sales mart and the Inventory mart must use the same <code>dim_product</code>, so the product hierarchy is agreed once — department → category → subcategory → SKU — rather than once per mart.</p>
+
+<h4>Stage 5 — ETL design and development</h4>
+<p><em>Deliverable:</em> working extraction, cleaning, transformation and load jobs; a data-quality rule catalogue; an audit and restart framework.</p>
+<p>This is the largest stage in effort terms. It includes mapping every source column to a target column, coding the business rules, assigning surrogate keys, implementing slowly changing dimension logic, and building the reject-handling path. <em>Retail example:</em> the same SKU appears in the merchandising system with a unit of measure of "EA" and in the POS feed as "PCS"; the ETL maintains a code-cross-reference table and converts pack sizes to a base unit so that a 12-pack and 12 singles aggregate correctly.</p>
+
+<h4>Stage 6 — BI application / reporting development</h4>
+<p><em>Deliverable:</em> the semantic layer, the reports and dashboards, and the query performance benchmarks.</p>
+<p>Build the presentation layer against the warehouse, with all calculations defined once in the semantic layer. <em>Retail example:</em> "category gross margin %" is defined as <code>(net_sales - cost) / net_sales</code> in the semantic model, so the category dashboard and the finance pack cannot disagree.</p>
+
+<h4>Stage 7 — Testing and quality assurance</h4>
+<p><em>Deliverable:</em> unit, integration, reconciliation and user-acceptance test results, with sign-off.</p>
+<p>Four test families matter: (i) <em>unit</em> — does this transformation produce the expected value for a known input; (ii) <em>integration</em> — does the whole pipeline run end to end and restart correctly after an induced failure; (iii) <em>reconciliation</em> — does the warehouse total tie to the source system total, and if not, is the difference fully explained; (iv) <em>UAT</em> — do the business users get the answers they expect on cases where they already know the truth. <em>Retail example:</em> the reconciliation test compares the warehouse's total net sales for a closed month to the finance ledger. A difference of ₹1,240 is traced to four POS terminals that had been offline and uploaded late — the ETL is corrected to accept late files up to five days, and the difference is documented rather than plugged.</p>
+
+<h4>Stage 8 — Deployment and release</h4>
+<p><em>Deliverable:</em> the production environment, scheduled jobs, monitoring and alerting, and a release note.</p>
+<p>Deployment covers environment promotion (development → test → production), initial historical load, cutover to the scheduled pipeline, and the monitoring that will detect failure. <em>Retail example:</em> the initial load of three years of history takes 19 hours and is run over a weekend in parallel with the normal nightly job being disabled; the go-live checklist includes a row-count comparison against the profiling baseline from Stage 2.</p>
+
+<h4>Stage 9 — Training, change management and support</h4>
+<p><em>Deliverable:</em> trained users, a data dictionary for business readers, a support model, and a documented definition of "the number".</p>
+<p>Most warehouse failures are adoption failures, not technical ones. <em>Retail example:</em> the category managers are trained not on the tool's buttons but on the four decisions the dashboard supports; the data steward publishes a one-page definition sheet for every metric on the dashboard, with its owner.</p>
+
+<h4>Stage 10 — Maintenance and evolution</h4>
+<p><em>Deliverable:</em> ongoing operation — monitoring, incremental enhancement, performance tuning, and a backlog for the next iteration.</p>
+<p>Maintenance includes reacting to source schema changes, tuning slow queries, adding partitions, reviewing data-quality scores, and retiring unused reports. <em>Retail example:</em> after 18 months, the promotion dimension needs a new attribute (funding party: vendor-funded or retailer-funded); this is a Type 2 slowly changing dimension change (Section 5) and is handled as a normal release, not as an emergency.</p>
+
+<div class="box why"><span class="box-label">Why it matters</span><p>Notice the shape of the effort: stages 5 and 6 — the plumbing and the presentation — consume more than half the total. Notice also that stage 1 and stage 2 are where the cheapest mistakes are avoided. A project that skips profiling and discovers a null-rate problem during UAT pays for the discovery three times over: in rework, in delay, and in lost credibility with the sponsor.</p></div>
+
+<h3>3.2 Two build strategies</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Aspect</th><th>Inmon — top-down</th><th>Kimball — bottom-up</th></tr></thead>
+<tbody>
+<tr><td>Starting point</td><td>Enterprise-wide normalised model (3NF) of the whole business</td><td>One business process at a time, modelled dimensionally</td></tr>
+<tr><td>Core artefact</td><td>Enterprise data warehouse, atomic and normalised</td><td>Bus matrix plus conformed dimensions and facts</td></tr>
+<tr><td>Marts</td><td>Dependent marts derived from the EDW</td><td>The dimensional mart <em>is</em> the warehouse (or is consolidated into one)</td></tr>
+<tr><td>Time to first value</td><td>Long — 12 to 24 months</td><td>Short — 3 to 6 months for the first mart</td></tr>
+<tr><td>Risk</td><td>High up-front cost with delayed proof of value</td><td>Risk of uncoordinated marts if the bus matrix is ignored</td></tr>
+<tr><td>Best when</td><td>Large, regulated, many subject areas; strong central IT mandate</td><td>Urgent business need, incremental funding, pragmatic culture</td></tr>
+<tr><td>Storage cost</td><td>Higher — normalised base plus marts</td><td>Lower — one dimensional copy</td></tr>
+</tbody></table></div>
+
+<p>In practice most successful programmes are hybrids: a Kimball-style incremental delivery of dimensional marts, with an Inmon-style discipline about conformed dimensions and an atomic layer retained as the source of record. State this synthesis if asked to "compare and recommend".</p>
+
+<div class="box example"><span class="box-label">Worked example — effort, cost, schedule and payback for a retail warehouse programme</span>
+<p><strong>Given.</strong> Sahyadri Fresh approves a first release covering the Sales and Inventory business processes. Total estimated effort is 120 person-months. The blended cost of a person-month (developer, tester, architect, business analyst, share of project management) is ₹1,25,000. Effort is distributed across the ten stages as shown below.</p>
+<p><strong>Step 1 — effort and cost per stage.</strong> Cost per stage \( = (\text{percentage} \times 120) \times 1{,}25{,}000 \).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Stage</th><th>Share</th><th>Person-months</th><th>Cost (₹)</th></tr></thead>
+<tbody>
+<tr><td>1 Requirements</td><td>8%</td><td>9.6</td><td>12,00,000</td></tr>
+<tr><td>2 Profiling</td><td>12%</td><td>14.4</td><td>18,00,000</td></tr>
+<tr><td>3 Architecture</td><td>10%</td><td>12.0</td><td>15,00,000</td></tr>
+<tr><td>4 Modelling</td><td>12%</td><td>14.4</td><td>18,00,000</td></tr>
+<tr><td>5 ETL</td><td>22%</td><td>26.4</td><td>33,00,000</td></tr>
+<tr><td>6 BI/reporting</td><td>14%</td><td>16.8</td><td>21,00,000</td></tr>
+<tr><td>7 Testing</td><td>12%</td><td>14.4</td><td>18,00,000</td></tr>
+<tr><td>8 Deployment</td><td>4%</td><td>4.8</td><td>6,00,000</td></tr>
+<tr><td>9 Training</td><td>4%</td><td>4.8</td><td>6,00,000</td></tr>
+<tr><td>10 Maintenance (year 1)</td><td>2%</td><td>2.4</td><td>3,00,000</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td><strong>120.0</strong></td><td><strong>1,50,00,000</strong></td></tr>
+</tbody></table></div>
+<p><strong>Step 2 — check.</strong> \( 9.6+14.4+12+14.4+26.4+16.8+14.4+4.8+4.8+2.4 = 120.0 \) person-months. Cost \( 120 \times 1{,}25{,}000 = ₹1{,}50{,}00{,}000 \), i.e. ₹1.5 crore. The percentages sum to 100%, confirming internal consistency.</p>
+<p><strong>Step 3 — schedule with parallel tracks.</strong> With a team of 10 FTE, 120 person-months would take 12 months if all work were serial. But stages 3, 4 and 5 overlap: architecture and modelling run concurrently with early ETL work, and testing starts once the first mart is loadable. Applying a 15% overlap saving on the serial duration:
+\[ D = \frac{120}{10} \times (1 - 0.15) = 12 \times 0.85 = 10.2 \text{ months} \]
+Allowing 8 weeks of contingency for approval gates and UAT, plan for about <strong>12 months</strong> elapsed.</p>
+<p><strong>Step 4 — annual benefit.</strong> Three quantified benefits: elimination of 6 analyst-days per month of manual spreadsheet work, valued at \( 6 \times 12 \times ₹8{,}000 = ₹5{,}76{,}000 \); a 1.5-percentage-point reduction in inventory holding cost on an average inventory of ₹4 crore, worth \( 0.015 \times 4{,}00{,}00{,}000 = ₹6{,}00{,}000 \); and a 0.8-point margin improvement from better promotion decisions on net sales of ₹260 crore, worth \( 0.008 \times 2{,}60{,}00{,}00{,}000 = ₹2{,}08{,}00{,}000 \). Total \( = 5{,}76{,}000 + 6{,}00{,}000 + 2{,}08{,}00{,}000 = ₹2{,}19{,}76{,}000 \).</p>
+<p><strong>Step 5 — payback.</strong>
+\[ \text{Payback} = \frac{1{,}50{,}00{,}000}{2{,}19{,}76{,}000} = 0.683 \text{ years} \approx 8.2 \text{ months} \]</p>
+<p><strong>Interpretation.</strong> The programme pays back in under nine months, driven almost entirely by the margin benefit — which is also the least certain number. A sensitivity check at one-third of the margin benefit gives total benefit ₹69,33,333 + ₹11,76,000 ≈ ₹81,09,333, and payback \( \frac{1{,}50{,}00{,}000}{81{,}09{,}333} = 1.85 \) years, still acceptable. Always present the sensitivity, because the sponsor will ask.</p>
+</div>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"Requirements = list of reports."</em> Reports are one delivery mechanism; requirements are decisions and questions. A report list gives you a warehouse that answers yesterday's questions.</li>
+<li><em>"Testing happens at the end."</em> Reconciliation tests must be designed with the source-to-target mapping, because that is when you can still fix the rule.</li>
+<li><em>"Go live is the end of the project."</em> Stage 10 consumes real budget every year; a warehouse with no maintenance allocation degrades within two years.</li>
+<li><em>"Big-bang releases are cheaper."</em> They concentrate risk. Incremental releases prove value and fund the next iteration.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>If asked for "the phases of data warehouse development", do not simply list ETL, modelling and reporting. The lifecycle is broader: requirements, profiling, architecture, modelling, ETL, BI development, testing, deployment, training, maintenance. Also be careful with the direction of the Inmon/Kimball comparison — Inmon is top-down (enterprise model first), Kimball is bottom-up (mart first with conformed dimensions). Reversing this is a common and costly error.</p></div>
+
+<h2 id="architecture">4. Data Warehouse Architecture</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Describe single-tier, two-tier and three-tier architectures and say what each tier is responsible for.</li>
+<li>Distinguish enterprise warehouse, independent data mart, dependent data mart and federated/virtual warehouse.</li>
+<li>Draw a labelled three-tier architecture from memory.</li>
+<li>Quantify the benefit of a dependent mart over direct warehouse access.</li>
+</ul>
+
+<h3>4.1 What "architecture" means here</h3>
+
+<p>The architecture fixes three things: <strong>where data is stored</strong> (how many copies, of what shape), <strong>where processing happens</strong> (which machine does the join and the aggregation), and <strong>who is allowed to touch which layer</strong> (governance and security). Every architecture below is a different answer to those three questions.</p>
+
+<h3>4.2 Single-tier architecture</h3>
+
+<p>One physical layer. Source data is extracted, cleaned and loaded directly into a single store, and users query that store. The supposed goal is to eliminate redundancy — there is only one copy of the data — and to minimise the volume of data held, so the data is usually aggregated rather than atomic.</p>
+
+<p>The design fails in practice for four reasons: it cannot scale to large volumes; it has no separation between the data-preparation load and the analytical query load, so heavy queries and heavy loads interfere; it cannot hold both detailed and aggregated data comfortably; and it provides no staging area, so restart and audit are impossible. Single-tier is a useful historical reference and a favourite exam question, not a production pattern.</p>
+
+<h3>4.3 Two-tier architecture</h3>
+
+<p>Sources and ETL on one side, and a query/analysis tier on the other, with the data marts or cubes in the second tier and no separate atomic warehouse. It is essentially a set of departmental marts fed from sources. It delivers fast, cheap results for one department and is exactly what a large organisation ends up with when it lets every function build its own BI. The consequence is the classic failure: two marts, two definitions of "active customer", two numbers in the board pack.</p>
+
+<h3>4.4 Three-tier architecture</h3>
+
+<p>The standard, and the answer to give. Data flows bottom to top; control and metadata flow across all three.</p>
+
+<pre>        ┌──────────────────────────── TOP TIER ───────────────────────────┐
+        │  Presentation / Query tier                                      │
+        │  reporting  ·  ad hoc query  ·  dashboards  ·  OLAP client      │
+        │  data mining  ·  what-if / forecasting  ·  mobile scorecards    │
+        └───────────────▲──────────────────────────────▲──────────────────┘
+                        │ pre-aggregated results       │ SQL / MDX
+        ┌───────────────┴──────────────────────────────┴──────────────────┐
+        │  MIDDLE TIER — OLAP server / semantic + access layer            │
+        │  cuboids, hierarchies, aggregate navigation, row-level security │
+        │  MOLAP cube  |  ROLAP views  |  HOLAP hybrid                    │
+        │  dependent data marts (dept star schemas, conformed dimensions)  │
+        └───────────────▲─────────────────────────────────────────────────┘
+                        │ conformed dimensions + fact rows (surrogate keys)
+        ┌───────────────┴─────────────────────────────────────────────────┐
+        │  BOTTOM TIER — data warehouse / data storage                     │
+        │  atomic fact + dimension tables, partitioned by date, historised │
+        │  staging area  ·  ETL engine  ·  aggregate tables  ·  archive    │
+        └───────────────▲─────────────────────────────────────────────────┘
+                        │ raw extracts (full or incremental / CDC)
+        ┌───────────────┴─────────────────────────────────────────────────┐
+        │  SOURCE SYSTEMS — ERP, POS, CRM, core banking, web logs, files   │
+        └─────────────────────────────────────────────────────────────────┘
+
+        METADATA REPOSITORY + DATA GOVERNANCE  ║  spans all tiers
+        (technical · business · operational)   ║  lineage, definitions,
+                                               ║  data quality, security</pre>
+
+<h4>The bottom tier: data storage</h4>
+<p>Holds the atomic warehouse plus staging and the ETL engine. Responsibilities: land data faithfully, apply business rules, assign surrogate keys, historise dimensions, retain history per policy, partition for pruning, and expose a stable schema to everything above. This is the tier that must never be rebuilt casually, because it is the source of record.</p>
+
+<h4>The middle tier: OLAP server and marts</h4>
+<p>Responsibilities: present the data in business terms, pre-compute aggregates, enforce hierarchies, and implement access control. This tier is what makes the warehouse <em>fast</em> and <em>usable</em>. In a MOLAP design it holds a physical cube; in ROLAP it holds views and materialised aggregates; in HOLAP, detail stays relational and aggregates are in the cube. Dependent data marts usually sit here too, as department-specific star schemas derived from the bottom tier.</p>
+
+<h4>The top tier: presentation</h4>
+<p>Responsibilities: deliver answers to people. Reports, ad hoc query tools, dashboards, mining workbenches. Crucially, the top tier should contain <em>no business logic</em> beyond formatting — every calculation belongs in the middle or bottom tier so that it is defined once.</p>
+
+<h3>4.5 Warehouse and mart topologies</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Topology</th><th>Definition</th><th>Strength</th><th>Weakness</th></tr></thead>
+<tbody>
+<tr><td>Enterprise warehouse</td><td>One warehouse covering all subject areas, all history, atomic grain</td><td>Single truth; cross-subject analysis; conformed dimensions</td><td>Expensive, long to build, single point of failure</td></tr>
+<tr><td>Independent data mart</td><td>Mart fed directly from source systems, one per department</td><td>Fast, cheap, department controls it</td><td>Silos; inconsistent definitions; duplicated ETL; no cross-department view</td></tr>
+<tr><td>Dependent data mart</td><td>Mart fed from the enterprise warehouse</td><td>Inherits consistency and history; fast to query; scalable</td><td>Adds latency; needs the warehouse to exist first</td></tr>
+<tr><td>Federated / virtual</td><td>No central copy; a query layer translates and joins across heterogeneous sources on demand</td><td>No data duplication; always current; fast to stand up</td><td>Query performance depends on the weakest source; no history; hard to guarantee consistency</td></tr>
+</tbody></table></div>
+
+<p><strong>Federated warehouses</strong> deserve a note because they are popular again under the label "data virtualisation" and "lakehouse query engines". The value proposition is real: you avoid copying data and you get freshness. The costs are equally real: every query pays the source's latency and competes with its operational load — the very problem the warehouse was invented to solve — and you cannot answer historical questions because the sources do not keep history. Federated access is best used as a complement for a small number of volatile reference sources, not as a replacement for storage.</p>
+
+<div class="box example"><span class="box-label">Worked example — network and source-load savings from a dependent mart</span>
+<p><strong>Given.</strong> A bank's enterprise warehouse holds a 12-crore-row transaction fact table. 2,000 analysts and managers each run an average of 20 queries per working day. A typical unaggregated query pulls 4,00,000 rows, and each row's result payload is 180 bytes.</p>
+<p><strong>Step 1 — queries per day.</strong> \( Q = 2{,}000 \times 20 = 40{,}000 \) queries/day.</p>
+<p><strong>Step 2 — payload per unaggregated query.</strong> \( 4{,}00{,}000 \times 180 = 7{,}20{,}00{,}000 \) bytes \( = 72 \) MB.</p>
+<p><strong>Step 3 — total daily traffic, direct-to-warehouse.</strong>
+\[ B_{direct} = 40{,}000 \times 72 \text{ MB} = 28{,}80{,}000 \text{ MB} = 2{,}880 \text{ GB} \approx 2.81 \text{ TB/day} \]</p>
+<p><strong>Step 4 — with a dependent mart holding pre-aggregated rows.</strong> The same questions are answered from 6,000-row aggregates: \( 6{,}000 \times 180 = 10{,}80{,}000 \) bytes \( \approx 1.03 \) MB per query.
+\[ B_{mart} = 40{,}000 \times 1.03 \text{ MB} = 41{,}200 \text{ MB} \approx 40.2 \text{ GB/day} \]</p>
+<p><strong>Step 5 — reduction.</strong> Ratio \( = \dfrac{2{,}880}{40.2} = 71.6\times \), i.e. traffic falls by \( 1 - \frac{1}{71.6} = 98.6\% \).</p>
+<p><strong>Interpretation.</strong> This is the quantitative case for the middle tier. It is not merely a network-cost argument: at 72 MB per query the warehouse must scan and ship 4,00,000 rows 40,000 times a day, which is \( 1.6 \times 10^{10} \) rows shipped daily. The mart moves that work to a nightly batch where it is done once. Note the trade-off honestly: the mart's numbers are as fresh as its refresh, so a mart refreshed hourly cannot answer "what happened in the last ten minutes" — that requires either a real-time partition in the warehouse or a federated path to the source.</p>
+</div>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"Three-tier means three servers."</em> Tiers are logical layers of responsibility; one physical cluster can host all three.</li>
+<li><em>"Dependent marts are just copies, so they add no value."</em> They add pre-aggregation, department-specific dimensionality and access control — the three things that make analytics usable at scale.</li>
+<li><em>"Federated means no warehouse needed."</em> Federated access cannot provide history or consistent semantics; it solves a different problem.</li>
+<li><em>"The staging area is a tier."</em> It lives inside the bottom tier.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Two labelling errors recur. First, putting the <strong>OLAP server in the bottom tier</strong> — it belongs in the middle tier. Second, describing the single-tier architecture as "the best because it has no redundancy" — it is a rejected design, and you should say why. When asked to draw the architecture, always add the metadata repository as a vertical band and label the arrows with payloads; unlabelled arrows are the most common reason for lost marks in this question.</p></div>
+<h2 id="schemas">5. DBMS Schemas for Decision Support</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Design a star schema in SQL with correct primary, foreign and surrogate keys.</li>
+<li>Explain the difference between a measure and an attribute, and between a fact table and a dimension table.</li>
+<li>Convert a star to a snowflake and to a fact constellation, and state the trade-offs.</li>
+<li>Implement slowly changing dimensions of Type 1, 2 and 3 and justify the choice.</li>
+<li>Write analytical SQL using <code>GROUP BY</code>, <code>ROLLUP</code> and window functions.</li>
+</ul>
+
+<h3>5.1 Fact tables and dimension tables</h3>
+
+<p>A decision-support schema is built from two kinds of table, and the distinction is semantic, not structural.</p>
+
+<p>A <strong>fact table</strong> records business events or measurements at a declared <em>grain</em>. Each row is one event at that grain — one line item on one receipt, one account balance at one month-end, one call record. It contains foreign keys to the dimensions plus numeric <em>measures</em> that can be added up meaningfully. Facts are numeric, continuously valued, and almost always additive along at least some dimensions.</p>
+
+<p>A <strong>dimension table</strong> records the descriptive context: the who, what, where, when, how and why. It contains <em>attributes</em> — text, dates, flags, hierarchies — that are used to filter, group and label. Dimension rows are wide and shallow; fact rows are narrow and numerous. A rough rule of thumb: dimensions number in the tens of rows per table (thousands for customer or product), facts in the millions to billions.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Aspect</th><th>Fact table</th><th>Dimension table</th></tr></thead>
+<tbody>
+<tr><td>Content</td><td>Keys + numeric measures</td><td>Key + descriptive attributes</td></tr>
+<tr><td>Row count</td><td>Millions–billions</td><td>Hundreds–millions</td></tr>
+<tr><td>Columns</td><td>Few, narrow</td><td>Many, wide</td></tr>
+<tr><td>Additivity</td><td>Measures designed to be summed</td><td>Not applicable</td></tr>
+<tr><td>Update pattern</td><td>Append-only inserts</td><td>Updates for SCD handling</td></tr>
+<tr><td>Nulls</td><td>Only for non-additive or inapplicable measures</td><td>Should carry explicit "unknown" rows instead</td></tr>
+<tr><td>Example</td><td><code>fact_sales</code>: quantity, net_amount, cost</td><td><code>dim_product</code>: name, category, brand, pack size</td></tr>
+</tbody></table></div>
+
+<h4>Grain</h4>
+<p>The grain is the meaning of one fact row, stated in one sentence: <em>"one row per product per store per day per promotion."</em> Everything else follows from it. Declare the grain before writing any DDL; a schema without a grain statement cannot be validated, and the commonest modelling error in student answers is a fact table whose rows are ambiguous (mixing line-item rows with receipt-total rows in one table).</p>
+
+<h4>Keys</h4>
+<ul>
+<li><strong>Natural (business) key</strong> — the identifier used in the source system, e.g. <code>SKU = 'SKU-4471'</code> or <code>PAN = 'ABCDE1234F'</code>. It is meaningful to business users but may change, may be reused, and differs across sources.</li>
+<li><strong>Surrogate key</strong> — a system-generated integer (often an identity column) with no business meaning, assigned by the warehouse. It is stable, compact, join-efficient, and — critically — it lets one natural key have several rows, which is exactly what Type 2 history requires.</li>
+<li><strong>Primary key</strong> — in a dimension, the surrogate key. In a fact table, the composite of all dimension foreign keys (plus a degenerate key such as receipt number).</li>
+<li><strong>Foreign key</strong> — in the fact table, pointing at each dimension's surrogate key.</li>
+<li><strong>Degenerate dimension</strong> — an identifier kept in the fact table with no dimension table of its own, e.g. <code>invoice_no</code>, because it is used for grouping or drill-through but has no descriptive attributes.</li>
+<li><strong>Role-playing dimension</strong> — one dimension used several times under different names, e.g. <code>dim_date</code> joined as order date, ship date and delivery date.</li>
+</ul>
+
+<h3>5.2 Star, snowflake, fact constellation</h3>
+
+<p><strong>Star schema.</strong> One fact table surrounded by denormalised dimension tables, each one join away. The shape resembles a star. Joins are few and predictable, which is why it is the default for decision support: query performance and user comprehension both improve. Redundancy inside dimensions (category name repeated for every SKU in that category) is accepted deliberately.</p>
+
+<p><strong>Snowflake schema.</strong> Dimensions are normalised into hierarchies of tables — <code>dim_product</code> → <code>dim_category</code> → <code>dim_department</code>. Storage is lower and hierarchy maintenance is cleaner (rename a category in one place), but every hierarchy level adds a join. In a columnar warehouse with dictionary compression the storage saving is usually negligible, so the extra joins are a poor trade.</p>
+
+<p><strong>Fact constellation (galaxy schema).</strong> Several fact tables share a set of conformed dimensions. In retail: <code>fact_sales</code>, <code>fact_inventory_snapshot</code> and <code>fact_returns</code> all reference the same <code>dim_product</code>, <code>dim_store</code> and <code>dim_date</code>. This is the normal end state of any mature warehouse, and conformance is what makes cross-process analysis (sell-through versus stock) possible.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Criterion</th><th>Star</th><th>Snowflake</th><th>Fact constellation</th></tr></thead>
+<tbody>
+<tr><td>Joins per query</td><td>Few (1 per dimension)</td><td>More (hierarchy levels)</td><td>Few, but across fact tables</td></tr>
+<tr><td>Storage</td><td>Higher (redundant attributes)</td><td>Lower</td><td>Highest (many facts)</td></tr>
+<tr><td>Query speed</td><td>Best</td><td>Good to moderate</td><td>Good, if conformed</td></tr>
+<tr><td>Ease for business users</td><td>High</td><td>Lower</td><td>Moderate</td></tr>
+<tr><td>Hierarchy changes</td><td>ETL must rewrite all rows</td><td>Single-row update</td><td>As star</td></tr>
+<tr><td>Typical use</td><td>Departmental mart</td><td>Very large or volatile dimensions</td><td>Enterprise warehouse</td></tr>
+</tbody></table></div>
+
+<h3>5.3 A complete retail star schema</h3>
+
+<p>Grain statement: <em>one row per product per store per day per promotion</em>, aggregating all receipts of that combination. Measures are in rupees; <code>quantity</code> is in base units (each), not packs.</p>
+
+<div class="codeblock"><div class="codeblock-header"><span class="lang">SQL</span><span class="file">star_schema.sql</span></div><pre><code class="language-sql">-- ---------- DIMENSIONS ----------
+
+CREATE TABLE dim_date (
+    date_key        INTEGER      NOT NULL,          -- surrogate: 20250401 (YYYYMMDD)
+    full_date       DATE         NOT NULL,
+    day_of_week     VARCHAR(9)   NOT NULL,
+    day_of_month    SMALLINT     NOT NULL,
+    month_num       SMALLINT     NOT NULL,
+    month_name      VARCHAR(9)   NOT NULL,
+    quarter_num     SMALLINT     NOT NULL,
+    year_num        SMALLINT     NOT NULL,
+    fin_year        VARCHAR(7)   NOT NULL,          -- '2025-26' (Apr-Mar)
+    fin_month_num   SMALLINT     NOT NULL,          -- 1 = April
+    is_weekend      BOOLEAN      NOT NULL,
+    is_festival     BOOLEAN      NOT NULL,          -- Diwali, Onam, etc.
+    CONSTRAINT pk_dim_date PRIMARY KEY (date_key)
+);
+
+CREATE TABLE dim_product (
+    product_key     INTEGER      NOT NULL,          -- surrogate
+    sku             VARCHAR(20)  NOT NULL,          -- natural key
+    product_name    VARCHAR(120) NOT NULL,
+    brand           VARCHAR(60),
+    department      VARCHAR(40)  NOT NULL,          -- Grocery
+    category        VARCHAR(40)  NOT NULL,          -- Staples
+    subcategory     VARCHAR(40)  NOT NULL,          -- Rice
+    pack_size       NUMERIC(10,3) NOT NULL,         -- in base units
+    base_uom        VARCHAR(6)   NOT NULL,          -- 'EA', 'KG'
+    list_price      NUMERIC(12,2) NOT NULL,
+    -- SCD Type 2 control columns
+    valid_from      DATE         NOT NULL,
+    valid_to        DATE         NOT NULL,          -- '9999-12-31' if current
+    is_current      BOOLEAN      NOT NULL,
+    version_no      SMALLINT     NOT NULL,
+    CONSTRAINT pk_dim_product PRIMARY KEY (product_key),
+    CONSTRAINT uq_dim_product UNIQUE (sku, valid_from)
+);
+
+CREATE TABLE dim_store (
+    store_key       INTEGER      NOT NULL,
+    store_code      VARCHAR(12)  NOT NULL,
+    store_name      VARCHAR(120) NOT NULL,
+    city            VARCHAR(60)  NOT NULL,
+    state           VARCHAR(60)  NOT NULL,
+    zone            VARCHAR(20)  NOT NULL,          -- West / South / North / East
+    store_format    VARCHAR(20)  NOT NULL,          -- Hyper / Express
+    opening_date    DATE         NOT NULL,
+    CONSTRAINT pk_dim_store PRIMARY KEY (store_key),
+    CONSTRAINT uq_dim_store UNIQUE (store_code)
+);
+
+CREATE TABLE dim_customer (
+    customer_key    INTEGER      NOT NULL,
+    loyalty_id      VARCHAR(20),                    -- NULL for non-loyalty sales
+    customer_name   VARCHAR(120),
+    gender          CHAR(1)      NOT NULL,          -- 'M','F','U'
+    birth_year      SMALLINT,
+    city            VARCHAR(60),
+    segment         VARCHAR(20)  NOT NULL,          -- 'Gold','Silver','Walk-in'
+    CONSTRAINT pk_dim_customer PRIMARY KEY (customer_key),
+    CONSTRAINT uq_dim_customer UNIQUE (loyalty_id)
+);
+
+CREATE TABLE dim_promotion (
+    promotion_key   INTEGER      NOT NULL,
+    promo_code      VARCHAR(20)  NOT NULL,
+    promo_name      VARCHAR(120) NOT NULL,
+    promo_type      VARCHAR(30)  NOT NULL,          -- '3-for-2','Flat 20%'
+    funding_party   VARCHAR(20)  NOT NULL,          -- 'Vendor','Retailer'
+    start_date      DATE         NOT NULL,
+    end_date        DATE         NOT NULL,
+    CONSTRAINT pk_dim_promotion PRIMARY KEY (promotion_key),
+    CONSTRAINT uq_dim_promotion UNIQUE (promo_code)
+);
+
+-- ---------- FACT ----------
+
+CREATE TABLE fact_sales (
+    date_key        INTEGER      NOT NULL,
+    product_key     INTEGER      NOT NULL,
+    store_key       INTEGER      NOT NULL,
+    customer_key    INTEGER      NOT NULL,
+    promotion_key   INTEGER      NOT NULL,
+    receipt_no      VARCHAR(24)  NOT NULL,          -- degenerate dimension
+    quantity        NUMERIC(12,3) NOT NULL,
+    gross_amount    NUMERIC(14,2) NOT NULL,
+    discount_amount NUMERIC(14,2) NOT NULL,
+    net_amount      NUMERIC(14,2) NOT NULL,
+    cost_amount     NUMERIC(14,2) NOT NULL,
+    CONSTRAINT pk_fact_sales PRIMARY KEY
+        (date_key, product_key, store_key, customer_key, promotion_key, receipt_no),
+    CONSTRAINT fk_fs_date    FOREIGN KEY (date_key)      REFERENCES dim_date(date_key),
+    CONSTRAINT fk_fs_product FOREIGN KEY (product_key)   REFERENCES dim_product(product_key),
+    CONSTRAINT fk_fs_store   FOREIGN KEY (store_key)     REFERENCES dim_store(store_key),
+    CONSTRAINT fk_fs_cust    FOREIGN KEY (customer_key)  REFERENCES dim_customer(customer_key),
+    CONSTRAINT fk_fs_promo   FOREIGN KEY (promotion_key) REFERENCES dim_promotion(promotion_key)
+);
+
+-- Partitioning and access paths typical of a columnar warehouse
+-- (syntax varies by engine: PARTITION BY RANGE (date_key) in PostgreSQL)
+CREATE INDEX ix_fact_sales_date ON fact_sales (date_key);
+CREATE INDEX ix_fact_sales_prod ON fact_sales (product_key);</code></pre></div>
+
+<h3>5.4 Slowly changing dimensions</h3>
+
+<p>A dimension attribute changes over time and you must decide whether history matters. The three classical techniques:</p>
+
+<h4>Type 1 — overwrite</h4>
+<p>The old value is replaced. No history, no new row, no new key. Use it for corrections (a misspelt name, a wrong date of birth) and for attributes where history has no analytical value. It is cheap and it destroys the past.</p>
+
+<h4>Type 2 — add a new row (versioning)</h4>
+<p>A new row with a new surrogate key is inserted; the old row's <code>valid_to</code> is set and <code>is_current</code> flipped to false. Facts loaded before the change keep pointing at the old surrogate key, so historical reports remain correct. This is the workhorse of retail and banking warehouses because it preserves the state of the world at the time of the transaction.</p>
+
+<h4>Type 3 — add a new column</h4>
+<p>The dimension keeps one row but gains a <code>previous_value</code> column. You can compare current with one prior value; you cannot reconstruct a longer history. Use it for a single planned change (a re-organisation with a clear before/after) where a full Type 2 history would be overkill.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Criterion</th><th>Type 1</th><th>Type 2</th><th>Type 3</th></tr></thead>
+<tbody>
+<tr><td>Rows per natural key</td><td>1</td><td>Many (one per version)</td><td>1</td></tr>
+<tr><td>History retained</td><td>None</td><td>Full</td><td>One prior value</td></tr>
+<tr><td>New surrogate key</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Schema change needed</td><td>No</td><td>No (extra control columns)</td><td>Yes (new column per change)</td></tr>
+<tr><td>Fact table impact</td><td>Past facts silently restated</td><td>None — facts keep their key</td><td>None, but only one comparison possible</td></tr>
+<tr><td>Storage cost</td><td>Lowest</td><td>Highest</td><td>Low</td></tr>
+<tr><td>Typical use</td><td>Fixing errors, non-analytic attributes</td><td>Price, segment, hierarchy, address</td><td>Occasional planned reclassification</td></tr>
+</tbody></table></div>
+
+<div class="box example"><span class="box-label">Worked example — Type 2 versus Type 1, with the error quantified</span>
+<p><strong>Given.</strong> Product <code>SKU-4471</code> ("Basmati Rice 5 kg") has a list price of ₹420. On 1 April 2025 the price rises to ₹465. Sales in the financial year:</p>
+<ul>
+<li>1 Apr 2024 – 31 Mar 2025: 12,000 units sold at ₹420</li>
+<li>1 Apr 2025 – 30 Sep 2025: 30,000 units sold at ₹465</li>
+</ul>
+<p><strong>Type 2 implementation.</strong> Two dimension rows are created:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>product_key</th><th>sku</th><th>list_price</th><th>valid_from</th><th>valid_to</th><th>is_current</th><th>version_no</th></tr></thead>
+<tbody>
+<tr><td>501</td><td>SKU-4471</td><td>420.00</td><td>2024-04-01</td><td>2025-03-31</td><td>false</td><td>1</td></tr>
+<tr><td>502</td><td>SKU-4471</td><td>465.00</td><td>2025-04-01</td><td>9999-12-31</td><td>true</td><td>2</td></tr>
+</tbody></table></div>
+<p><strong>Step 1 — revenue in period 1.</strong> \( 12{,}000 \times 420 = ₹50{,}40{,}000 \).</p>
+<p><strong>Step 2 — revenue in period 2.</strong> \( 30{,}000 \times 465 = ₹1{,}39{,}50{,}000 \).</p>
+<p><strong>Step 3 — true total.</strong> \( 50{,}40{,}000 + 1{,}39{,}50{,}000 = ₹1{,}89{,}90{,}000 \).</p>
+<p><strong>Step 4 — what a Type 1 overwrite would report.</strong> The single dimension row would now show ₹465, and a join on <code>sku</code> would price every historical unit at the new rate:
+\[ 42{,}000 \times 465 = ₹1{,}95{,}30{,}000 \]</p>
+<p><strong>Step 5 — the error.</strong> \( 1{,}95{,}30{,}000 - 1{,}89{,}90{,}000 = ₹5{,}40{,}000 \) of phantom revenue, i.e. an overstatement of \( \frac{5{,}40{,}000}{1{,}89{,}90{,}000} = 2.84\% \).</p>
+<p><strong>Interpretation.</strong> The distortion is not random — it is a systematic upward bias on every price rise, which is precisely the direction that flatters performance. This is why Type 2 is mandatory for any attribute used to compute a measure. Note also that the fact table did <em>not</em> change: only the join path did. That is the design virtue of surrogate keys.</p>
+</div>
+
+<h3>5.5 Analytical SQL: GROUP BY, ROLLUP and window functions</h3>
+
+<p>Take this sample of <code>fact_sales</code> (values in ₹ thousand) joined to <code>dim_store</code> and <code>dim_product</code>:</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>store_code</th><th>zone</th><th>category</th><th>net_amount (₹ '000)</th></tr></thead>
+<tbody>
+<tr><td>S-101</td><td>West</td><td>Staples</td><td>12,000</td></tr>
+<tr><td>S-101</td><td>West</td><td>Beverages</td><td>8,000</td></tr>
+<tr><td>S-102</td><td>West</td><td>Staples</td><td>15,000</td></tr>
+<tr><td>S-102</td><td>West</td><td>Beverages</td><td>6,000</td></tr>
+<tr><td>S-103</td><td>South</td><td>Staples</td><td>9,000</td></tr>
+<tr><td>S-103</td><td>South</td><td>Beverages</td><td>11,000</td></tr>
+</tbody></table></div>
+
+<p><strong>Plain GROUP BY</strong> collapses to the requested level and nothing else:</p>
+<div class="codeblock"><div class="codeblock-header"><span class="lang">SQL</span><span class="file">by_zone_category.sql</span></div><pre><code class="language-sql">SELECT s.zone,
+       p.category,
+       SUM(f.net_amount)                        AS net_sales,
+       SUM(f.net_amount - f.cost_amount)        AS gross_margin
+FROM   fact_sales f
+JOIN   dim_store   s ON s.store_key   = f.store_key
+JOIN   dim_product p ON p.product_key = f.product_key
+JOIN   dim_date    d ON d.date_key    = f.date_key
+WHERE  d.fin_year = '2025-26'
+GROUP  BY s.zone, p.category
+ORDER  BY s.zone, net_sales DESC;</code></pre></div>
+
+<p><strong>ROLLUP</strong> produces the same rows plus subtotals for each zone and a grand total, in one pass — the SQL equivalent of an OLAP roll-up:</p>
+<div class="codeblock"><div class="codeblock-header"><span class="lang">SQL</span><span class="file">rollup_zone_category.sql</span></div><pre><code class="language-sql">SELECT COALESCE(s.zone, 'ALL ZONES')       AS zone,
+       COALESCE(p.category, 'ALL CATEGORIES') AS category,
+       SUM(f.net_amount)                   AS net_sales
+FROM   fact_sales f
+JOIN   dim_store   s ON s.store_key   = f.store_key
+JOIN   dim_product p ON p.product_key = f.product_key
+JOIN   dim_date    d ON d.date_key    = f.date_key
+WHERE  d.fin_year = '2025-26'
+GROUP  BY ROLLUP (s.zone, p.category)
+ORDER  BY zone, category;</code></pre></div>
+
+<p>Result of the ROLLUP, computed by hand from the six sample rows:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>zone</th><th>category</th><th>net_sales (₹ '000)</th><th>How it was obtained</th></tr></thead>
+<tbody>
+<tr><td>South</td><td>Beverages</td><td>11,000</td><td>base row</td></tr>
+<tr><td>South</td><td>Staples</td><td>9,000</td><td>base row</td></tr>
+<tr><td>South</td><td>ALL CATEGORIES</td><td>20,000</td><td>11,000 + 9,000</td></tr>
+<tr><td>West</td><td>Beverages</td><td>14,000</td><td>8,000 + 6,000</td></tr>
+<tr><td>West</td><td>Staples</td><td>27,000</td><td>12,000 + 15,000</td></tr>
+<tr><td>West</td><td>ALL CATEGORIES</td><td>41,000</td><td>12,000 + 8,000 + 15,000 + 6,000</td></tr>
+<tr><td>ALL ZONES</td><td>ALL CATEGORIES</td><td>61,000</td><td>41,000 + 20,000</td></tr>
+</tbody></table></div>
+<p>Seven rows from six input rows: \( 2 \text{ zones} \times 2 \text{ categories} + 2 \text{ zone subtotals} + 1 \text{ grand total} = 4 + 2 + 1 = 7 \). Note the check \( 27{,}000 + 14{,}000 = 41{,}000 \) and \( 41{,}000 + 20{,}000 = 61{,}000 \), which confirms the subtotals are consistent.</p>
+
+<p><strong>Window functions</strong> compute across a set of rows <em>without collapsing them</em>, which is how you get running totals, month-on-month growth and moving averages alongside the detail. Given monthly net sales of ₹4,80,000; 5,20,000; 4,60,000; 5,90,000; 6,10,000; 5,40,000 for Apr–Sep 2025:</p>
+
+<div class="codeblock"><div class="codeblock-header"><span class="lang">SQL</span><span class="file">window_trends.sql</span></div><pre><code class="language-sql">SELECT d.year_num,
+       d.month_num,
+       SUM(f.net_amount)                       AS net_sales,
+       SUM(SUM(f.net_amount)) OVER (
+            ORDER BY d.year_num, d.month_num
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       )                                       AS running_total,
+       LAG(SUM(f.net_amount)) OVER (
+            ORDER BY d.year_num, d.month_num
+       )                                       AS prev_month_sales,
+       ROUND( 100.0 * ( SUM(f.net_amount)
+                        - LAG(SUM(f.net_amount)) OVER (
+                              ORDER BY d.year_num, d.month_num) )
+              / NULLIF(LAG(SUM(f.net_amount)) OVER (
+                              ORDER BY d.year_num, d.month_num), 0)
+            , 2)                               AS mom_growth_pct,
+       ROUND( AVG(SUM(f.net_amount)) OVER (
+            ORDER BY d.year_num, d.month_num
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ), 2)                                  AS ma_3month
+FROM   fact_sales f
+JOIN   dim_date   d ON d.date_key = f.date_key
+WHERE  d.fin_year = '2025-26'
+  AND  d.month_num BETWEEN 1 AND 6
+GROUP  BY d.year_num, d.month_num
+ORDER  BY d.year_num, d.month_num;</code></pre></div>
+
+<p>Hand-computed result:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Month (FY)</th><th>net_sales ₹</th><th>running_total ₹</th><th>MoM growth %</th><th>3-month moving avg ₹</th></tr></thead>
+<tbody>
+<tr><td>1 (Apr)</td><td>4,80,000</td><td>4,80,000</td><td>—</td><td>4,80,000.00</td></tr>
+<tr><td>2 (May)</td><td>5,20,000</td><td>10,00,000</td><td>+8.33</td><td>5,00,000.00</td></tr>
+<tr><td>3 (Jun)</td><td>4,60,000</td><td>14,60,000</td><td>−11.54</td><td>4,86,666.67</td></tr>
+<tr><td>4 (Jul)</td><td>5,90,000</td><td>20,50,000</td><td>+28.26</td><td>5,23,333.33</td></tr>
+<tr><td>5 (Aug)</td><td>6,10,000</td><td>26,60,000</td><td>+3.39</td><td>5,53,333.33</td></tr>
+<tr><td>6 (Sep)</td><td>5,40,000</td><td>32,00,000</td><td>−11.48</td><td>5,80,000.00</td></tr>
+</tbody></table></div>
+
+<p>Worked derivation of two cells so the mechanics are explicit:</p>
+<ul>
+<li><em>Jul MoM growth:</em> \( \dfrac{5{,}90{,}000 - 4{,}60{,}000}{4{,}60{,}000} \times 100 = \dfrac{1{,}30{,}000}{4{,}60{,}000} \times 100 = 28.26\% \).</li>
+<li><em>Jun moving average (Apr–Jun):</em> \( \dfrac{4{,}80{,}000 + 5{,}20{,}000 + 4{,}60{,}000}{3} = \frac{14{,}60{,}000}{3} = 4{,}86{,}666.67 \).</li>
+<li><em>Sep moving average (Jul–Sep):</em> \( \dfrac{5{,}90{,}000 + 6{,}10{,}000 + 5{,}40{,}000}{3} = \frac{17{,}40{,}000}{3} = 5{,}80{,}000 \).</li>
+</ul>
+<p>Interpretation: the running total gives year-to-date at every point; the moving average smooths the Jun and Sep dips and shows the underlying trend rising from about ₹4.87 lakh to ₹5.80 lakh. In an exam, always state why a window function is preferred to a self-join here — it needs one pass over the data instead of one join per row.</p>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Three errors appear repeatedly. (1) Putting descriptive attributes in the fact table — a fact table holds keys and measures, not <code>category_name</code>. (2) Using the natural key as the dimension's primary key — then Type 2 history is impossible. (3) Forgetting that <code>ROLLUP</code> produces NULL subtotal rows, so a subsequent <code>COUNT</code> or <code>AVG</code> over the result set double-counts unless you filter with <code>GROUPING()</code> or use <code>COALESCE</code> labels. Also: <code>SUM(SUM(x)) OVER (...)</code> looks wrong but is correct — the inner aggregate is applied first, then the window over the aggregated rows.</p></div>
+
+<h2 id="etl">6. Data Extraction, Cleanup and Transformation Tools</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Explain what each of E, T and L does, and what "C" (cleanup) adds.</li>
+<li>Compare ETL and ELT and say when each is preferable.</li>
+<li>Choose between full and incremental extraction, and describe change data capture methods.</li>
+<li>Compute a data-quality score across dimensions and diagnose which dimension to fix first.</li>
+</ul>
+
+<h3>6.1 The four jobs</h3>
+
+<p><strong>Extraction</strong> reads data from sources and lands it, unmodified, in staging. Its only obligations are completeness, fidelity and restartability. <strong>Cleanup</strong> (often folded into transformation) removes or repairs defects: duplicates, invalid codes, impossible dates, unit mismatches, orphan references. <strong>Transformation</strong> applies business logic: conforming codes, deriving measures, joining sources, assigning surrogate keys, historising dimensions, aggregating. <strong>Loading</strong> writes the result into fact and dimension tables using insert, update, upsert/merge, or bulk-load strategies.</p>
+
+<p>The distinction between cleanup and transformation is worth stating in an exam: cleanup makes data <em>correct</em>, transformation makes data <em>conformed and analysable</em>. A row with a PIN code of <code>000000</code> needs cleanup; a row that must be split into three measures needs transformation.</p>
+
+<h3>6.2 ETL versus ELT</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Aspect</th><th>ETL (transform before load)</th><th>ELT (load then transform)</th></tr></thead>
+<tbody>
+<tr><td>Where transformation runs</td><td>Separate ETL server / engine</td><td>Inside the target warehouse's own compute</td></tr>
+<tr><td>Raw data retained</td><td>Usually not (staging is transient)</td><td>Yes — raw layer is permanent, so reprocessing is possible</td></tr>
+<tr><td>Scaling</td><td>Scales with ETL hardware</td><td>Scales with warehouse compute (elastic in cloud)</td></tr>
+<tr><td>Cost profile</td><td>Fixed licence + server cost</td><td>Pay-per-query compute; can spike</td></tr>
+<tr><td>Skills</td><td>Proprietary tool expertise</td><td>SQL expertise</td></tr>
+<tr><td>Governance</td><td>Only clean data enters the warehouse</td><td>Raw sensitive data lands inside the warehouse — needs masking and access control at the raw layer</td></tr>
+<tr><td>Best when</td><td>Complex transformation, strict data-residency rules, on-premises, legacy sources</td><td>Cloud columnar warehouse, large volumes, iterative analytics, need for replay</td></tr>
+</tbody></table></div>
+
+<p>ELT became dominant with cloud warehouses because the target engine's compute is far more powerful and elastic than a separate ETL box, and because keeping the raw layer allows you to fix a transformation bug and reprocess history without going back to the sources. The governance cost — raw PII now sits in the warehouse — must be paid explicitly.</p>
+
+<h3>6.3 Full versus incremental extraction</h3>
+
+<p><strong>Full extraction</strong> re-reads the entire source each cycle and lets the target figure out what changed. It is simple, self-healing (a missed run is corrected by the next one) and safe for small tables. It is wasteful and increasingly impossible for large tables.</p>
+
+<p><strong>Incremental extraction</strong> reads only rows that changed since the last successful run, tracked by a high-water mark. The methods, in ascending order of sophistication:</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Method</th><th>How it works</th><th>Catches inserts</th><th>Catches updates</th><th>Catches deletes</th><th>Source impact</th></tr></thead>
+<tbody>
+<tr><td>Timestamp / high-water mark</td><td><code>WHERE last_modified &gt; :last_run</code></td><td>Yes</td><td>Yes, if the column is reliably maintained</td><td>No</td><td>Low, needs an index</td></tr>
+<tr><td>Sequence / identity column</td><td><code>WHERE id &gt; :max_id</code></td><td>Yes</td><td>No</td><td>No</td><td>Very low</td></tr>
+<tr><td>Trigger-based</td><td>Source triggers write to a shadow audit table</td><td>Yes</td><td>Yes</td><td>Yes</td><td>High — slows OLTP writes</td></tr>
+<tr><td>Log-based CDC</td><td>Read the database transaction log (redo/undo, WAL, binlog)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Very low, asynchronous</td></tr>
+<tr><td>Snapshot comparison</td><td>Full extract and diff against the previous copy</td><td>Yes</td><td>Yes</td><td>Yes</td><td>High on the target, not the source</td></tr>
+</tbody></table></div>
+
+<p>The classic trap is that timestamp-based extraction silently misses <strong>hard deletes</strong> — the row simply disappears from the source and no trace arrives. The remedies are a soft-delete flag maintained at source, periodic reconciliation of source and target row counts, or log-based CDC.</p>
+
+<div class="box example"><span class="box-label">Worked example — the value of incremental extraction</span>
+<p><strong>Given.</strong> A telecom's prepaid recharge table holds 45,00,000 rows. The extractor reads 1,500 rows/s. On a typical night only 1.2% of rows are new or changed. Incremental extraction has a fixed overhead of 10 s (connect, read high-water mark, validate).</p>
+<p><strong>Step 1 — full extract time.</strong> \( t_{full} = \dfrac{45{,}00{,}000}{1{,}500} = 3{,}000 \) s \( = 50.0 \) min.</p>
+<p><strong>Step 2 — changed rows.</strong> \( 0.012 \times 45{,}00{,}000 = 54{,}000 \) rows.</p>
+<p><strong>Step 3 — incremental extract time.</strong> \( t_{inc} = \dfrac{54{,}000}{1{,}500} + 10 = 36 + 10 = 46 \) s.</p>
+<p><strong>Step 4 — speed-up.</strong> \( \dfrac{3{,}000}{46} = 65.2\times \), and the time saved per night is \( 3{,}000 - 46 = 2{,}954 \) s \( \approx 49.2 \) min.</p>
+<p><strong>Step 5 — monthly source load.</strong> Rows read per month: full \( = 30 \times 45{,}00{,}000 = 13{,}50{,}00{,}000 \); incremental \( = 30 \times 54{,}000 = 16{,}20{,}000 \). Saving \( = 13{,}33{,}80{,}000 \) rows of source I/O, a 98.8% reduction.</p>
+<p><strong>Interpretation.</strong> The 46 s figure is dominated by the 10 s fixed overhead, not by the data — a useful insight: at this change rate you could poll every 15 minutes and still consume less than 2% of the source's capacity that the nightly full extract used. That is what makes near-real-time loading feasible without a dedicated CDC tool, provided you accept the hard-delete blind spot and cover it with a weekly count reconciliation.</p>
+</div>
+
+<h3>6.4 Data quality dimensions</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Dimension</th><th>Question it answers</th><th>Typical metric</th><th>Retail example</th></tr></thead>
+<tbody>
+<tr><td>Completeness</td><td>Are all required values present?</td><td>% non-null in mandatory fields</td><td>14% of sales lines have no loyalty ID</td></tr>
+<tr><td>Accuracy</td><td>Do values match reality?</td><td>% passing validation against an independent source</td><td>Unit price differs from the master price list</td></tr>
+<tr><td>Consistency</td><td>Do related values agree across systems?</td><td>% of rows passing cross-system reconciliation</td><td>Store closed in master but still posting sales</td></tr>
+<tr><td>Timeliness</td><td>Is data available when needed?</td><td>% of batches arriving before the deadline</td><td>Four POS terminals upload a day late</td></tr>
+<tr><td>Uniqueness</td><td>Is each entity recorded once?</td><td>Duplicate rate</td><td>Same SKU under two codes</td></tr>
+<tr><td>Validity</td><td>Does the value conform to its domain?</td><td>% within allowed set/format/range</td><td>PIN code of 000000; quantity negative</td></tr>
+</tbody></table></div>
+
+<div class="box example"><span class="box-label">Worked example — a weighted data-quality score and where to invest</span>
+<p><strong>Given.</strong> Measured scores for the Sales subject area, with weights reflecting business criticality:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Dimension</th><th>Score</th><th>Weight</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td>Completeness</td><td>96%</td><td>0.30</td><td>28.80</td></tr>
+<tr><td>Accuracy</td><td>92%</td><td>0.30</td><td>27.60</td></tr>
+<tr><td>Consistency</td><td>88%</td><td>0.15</td><td>13.20</td></tr>
+<tr><td>Timeliness</td><td>90%</td><td>0.15</td><td>13.50</td></tr>
+<tr><td>Uniqueness</td><td>94%</td><td>0.10</td><td>9.40</td></tr>
+</tbody></table></div>
+<p><strong>Formula.</strong>
+\[ Q = \sum_{i=1}^{k} w_i \cdot q_i, \qquad \sum_{i=1}^{k} w_i = 1 \]
+where \( q_i \) is the score (0–100) on dimension \( i \) and \( w_i \) its weight.</p>
+<p><strong>Substitution.</strong>
+\[ Q = 0.30(96) + 0.30(92) + 0.15(88) + 0.15(90) + 0.10(94) = 28.80 + 27.60 + 13.20 + 13.50 + 9.40 = 92.50 \]</p>
+<p><strong>Target.</strong> The programme requires \( Q \ge 95 \). The gap is \( 95 - 92.50 = 2.50 \) points.</p>
+<p><strong>Marginal analysis.</strong> Raising consistency from 88% to 94% adds \( 0.15 \times 6 = 0.90 \) points. Raising accuracy from 92% to 97% adds \( 0.30 \times 5 = 1.50 \) points. Raising completeness from 96% to 99% adds \( 0.30 \times 3 = 0.90 \) points. Accuracy plus consistency together add \( 1.50 + 0.90 = 2.40 \) — still short of 2.50; adding uniqueness from 94% to 95% adds \( 0.10 \times 1 = 0.10 \), bringing the total to 2.50 exactly, i.e. \( Q = 95.00 \).</p>
+<p><strong>Interpretation.</strong> The arithmetic is trivial but the ranking it produces is not obvious: accuracy carries the largest weight, so a 5-point accuracy improvement buys more than a 6-point consistency improvement. Report the score <em>and</em> the weighted contribution of each dimension — a single composite number hides which defect is costing you.</p>
+</div>
+
+<h3>6.5 Loading, batch versus real time, and tools</h3>
+
+<p><strong>Loading strategies.</strong> Insert-only (append) is used for immutable facts; update-in-place for Type 1 dimensions; <em>upsert</em>/<code>MERGE</code> for Type 2 where you must close the old version and open the new; and bulk load with index-drop-and-rebuild for very large partitions, which is far faster than row-by-row insert. Always load into a staging table first, validate counts, then swap or merge into the target, so a failed load leaves the previous good data intact.</p>
+
+<p><strong>Batch versus real time.</strong> Batch is the default: scheduled, restartable, cheap, and adequate for most decisions (yesterday's sales is usually enough). Micro-batch (every 1–15 minutes) suits operational dashboards. True streaming (sub-second) is needed for fraud detection, dynamic pricing and real-time personalisation — and it costs a different architecture (message bus, stateful processing, late-arrival handling) with much weaker restart and reconciliation guarantees. The honest engineering answer to "we need real time" is usually "you need 15 minutes", because the decision cycle is what determines the requirement.</p>
+
+<p><strong>Tools.</strong> Commercial ETL suites: Informatica PowerCenter, IBM DataStage, SAP Data Services, Microsoft SSIS, Oracle Data Integrator. Open-source: Talend, Apache NiFi, Apache Hop, Pentaho. SQL-first transformation frameworks: dbt, Apache Airflow for orchestration, Spark for large-scale transformation. CDC: Debezium, Oracle GoldenGate, Qlik Replicate, Attunity. Data quality: Great Expectations, Informatica Data Quality, Soda, and in-house rule engines. Selection criteria that matter: source connectivity, change-capture support, restart and audit capability, lineage capture, pushdown of transformation to the warehouse engine, and total cost including the skills market.</p>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Do not describe ETL as "extract, transform, load" and stop. The syllabus wording is <em>extraction, cleanup and transformation</em>, and cleanup — deduplication, domain validation, standardisation, reject handling — is where marks are earned. Second trap: claiming CDC is always better. Trigger-based CDC slows the source's writes; log-based CDC needs log access and vendor support. Third: forgetting hard deletes when describing incremental extraction.</p></div>
+
+<details><summary>Solved problem — compute the reject rate for a nightly POS load and decide whether the batch should be failed</summary><div class="details-body">
+<p><strong>Given.</strong> The nightly POS extract lands 45,00,000 rows in staging. Validation rejects rows for three reasons: 9,000 rows with an invalid PIN code, 1,350 rows with a negative quantity, and 6,750 rows that duplicate a receipt line already present in the same file. The pipeline's control policy states that a batch must be failed and escalated if the reject rate exceeds 0.5%.</p>
+<p><strong>Step 1 — total rejects.</strong> \( R = 9{,}000 + 1{,}350 + 6{,}750 = 17{,}100 \) rows.</p>
+<p><strong>Step 2 — reject rate.</strong>
+\[ \rho = \frac{R}{N} \times 100 = \frac{17{,}100}{45{,}00{,}000} \times 100 = 0.38\% \]</p>
+<p><strong>Step 3 — compare with the threshold.</strong> \( 0.38\% < 0.50\% \), so the batch passes and the 17,100 rows go to the reject table with reason codes, to be cleared by the data steward before the next cycle.</p>
+<p><strong>Step 4 — sensitivity.</strong> Had the threshold been 0.30%, the batch would fail. The rows that would then be lost from reporting are \( 17{,}100 \) out of \( 45{,}00{,}000 \), i.e. \( 0.38\% \) of the day's revenue — small in total, but concentrated in three stores whose terminals are misconfigured, so the <em>store-level</em> figures for those stores would be understated by far more than 0.38%.</p>
+<p><strong>Interpretation.</strong> A single global reject-rate threshold is a blunt instrument. The correct control is a global threshold plus a per-store and per-terminal threshold, because data-quality defects cluster. Note also that the largest single cause here (9,000 invalid PIN codes, \( \frac{9{,}000}{17{,}100} = 52.6\% \) of all rejects) is a fixable source-system defect, not a warehouse problem.</p>
+</div></details>
+<h2 id="metadata">7. Metadata</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Define metadata and explain why a warehouse without it is unusable, not merely undocumented.</li>
+<li>Distinguish technical, business and operational metadata with examples of each.</li>
+<li>Describe the structure of a metadata repository and the role of a data catalogue.</li>
+<li>Read and construct a data-lineage record, and use lineage to perform impact analysis.</li>
+</ul>
+
+<h3>7.1 Definition</h3>
+
+<div class="box def"><span class="box-label">Definition</span><p><strong>Metadata</strong> is data about data: the structural, descriptive, administrative and provenance information that gives raw stored values meaning, tells you where they came from, how they were transformed, who may see them, and whether the load that produced them succeeded. In a warehouse, metadata is not documentation written after the fact — it is a first-class component produced by the pipeline and consumed by tools and users alike.</p></div>
+
+<p>A concrete illustration of why it is load-bearing. A column named <code>amt</code> holds the integer <code>124500</code>. Without metadata you cannot know whether that is ₹1,24,500 or ₹12,45,000 or 1,24,500 paise; whether it is gross or net of returns; whether it is in the transaction currency or the reporting currency; whether it belongs to a cancelled order; or which of the four source systems it came from. Metadata answers all six questions. Multiply this by a warehouse with 4,000 columns and you have the real reason analytics projects fail on trust rather than on technology.</p>
+
+<h3>7.2 The three families of metadata</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Family</th><th>Contents</th><th>Produced by</th><th>Consumed by</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Technical</strong> (structural)</td><td>Schemas, tables, columns, data types, keys, constraints, indexes, partitions, views, stored procedures, source-to-target mappings</td><td>DDL, modelling tools, ETL repository</td><td>ETL developers, DBAs, query optimiser, BI tools</td></tr>
+<tr><td><strong>Business</strong> (semantic)</td><td>Definitions, business names, owners, hierarchies, calculation rules, KPI formulas, data-quality thresholds, security classifications</td><td>Data stewards, business analysts, governance council</td><td>Analysts, business users, regulators, auditors</td></tr>
+<tr><td><strong>Operational</strong> (process)</td><td>Batch run history, start/end times, row counts read/inserted/rejected, error logs, restart points, data-quality scores, lineage of each run</td><td>The ETL/ELT engine, scheduler, monitoring</td><td>Operations, on-call engineers, auditors, SLA reporting</td></tr>
+</tbody></table></div>
+
+<p>Two further categories are sometimes separated. <strong>Administrative metadata</strong> covers access rights, retention policies, masking rules and audit trails. <strong>Provenance/lineage metadata</strong> records the derivation path of each data element; it is treated separately below because it is the single most valuable form.</p>
+
+<h4>Technical metadata in practice</h4>
+<p>Most of it already exists in the database's information schema and is therefore cheap to harvest. The part that does not exist automatically is the <em>mapping</em>: that <code>fact_sales.net_amount</code> is computed as <code>pos.line_gross - pos.line_discount - pos.return_amount</code>. That mapping must be captured by the ETL tool or by a transformation framework, otherwise it survives only in a developer's memory.</p>
+
+<h4>Business metadata in practice</h4>
+<p>This is the layer that ends arguments. A one-page definition for each metric, with its formula, its grain, its owner, its known exclusions and its refresh cadence, prevents the situation where finance and merchandising present two different "net sales" figures to the board. Business metadata is a <em>governance</em> artefact: it requires a named owner per subject area and a change process, not just a wiki page.</p>
+
+<h4>Operational metadata in practice</h4>
+<p>This is the layer that saves you at 3 a.m. Consider a load that "succeeded" — exit code zero — but inserted zero rows because the source file was empty. Only operational metadata (rows read = 0, against a rolling average of 45,00,000) reveals it. Alerting rules should therefore be built on metadata thresholds, not only on job status: rows read, reject rate, elapsed time, and freshness of the newest fact row.</p>
+
+<h3>7.3 The metadata repository</h3>
+
+<p>The repository is the store that holds all three families and the relationships between them. Architecturally it should be:</p>
+<ul>
+<li><strong>Central</strong> — one repository per warehouse, not one per tool, otherwise you have metadata silos to match your data silos.</li>
+<li><strong>Versioned</strong> — a change to a mapping or a definition is a versioned event, so you can answer "what was the formula in March".</li>
+<li><strong>Queryable</strong> — exposed as tables or an API, so that lineage and quality can be computed rather than browsed by hand.</li>
+<li><strong>Automatically populated where possible</strong> — hand-maintained metadata decays within weeks; harvested metadata from the ETL engine and information schema does not.</li>
+</ul>
+
+<p>A modern <strong>data catalogue</strong> is the user-facing front end of the repository: search across datasets, see the definition, the owner, the quality score, the sample rows, the lineage diagram and the access-request button. Open-source and commercial examples include Apache Atlas, DataHub, Amundsen, Collibra, Alation and the catalogues bundled with cloud warehouses.</p>
+
+<h3>7.4 Data lineage</h3>
+
+<div class="box def"><span class="box-label">Definition</span><p><strong>Data lineage</strong> is the record of the origin and derivation path of a data element: which source columns, through which transformations, in which job, in which run, produced this value in this target column. Lineage is typically recorded at column level (finest), table level (coarsest) and at the level of the run (which batch instance).</p></div>
+
+<p>Two directions are used, and confusing them is a common error:</p>
+<ul>
+<li><strong>Backward lineage (trace-back / root-cause).</strong> "This dashboard figure is wrong — where did it come from?" You walk upstream from the report to the cube to the fact table to the transformation to the staging row to the source extract.</li>
+<li><strong>Forward lineage (impact analysis).</strong> "We are about to change this source column's data type — what breaks?" You walk downstream and enumerate every dependent object.</li>
+</ul>
+
+<p>Lineage is what makes the difference between a two-hour fix and a two-week investigation, and it is also a compliance requirement: privacy regulations require an organisation to be able to say where personal data flowed.</p>
+
+<div class="box example"><span class="box-label">Worked example — a lineage record, and impact analysis with and without it</span>
+<p><strong>Part A — the record.</strong> A single lineage record for the column <code>fact_sales.net_amount</code>:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>lineage_id</code></td><td>LN-2025-004871</td></tr>
+<tr><td><code>target_object</code></td><td><code>dw.fact_sales.net_amount</code></td></tr>
+<tr><td><code>target_grain</code></td><td>product × store × day × promotion</td></tr>
+<tr><td><code>transformation_type</code></td><td>DERIVED (arithmetic)</td></tr>
+<tr><td><code>expression</code></td><td><code>stg_pos_line.gross_amt - stg_pos_line.disc_amt - stg_pos_line.return_amt</code></td></tr>
+<tr><td><code>source_objects</code></td><td><code>stg_pos_line.gross_amt</code>; <code>stg_pos_line.disc_amt</code>; <code>stg_pos_line.return_amt</code></td></tr>
+<tr><td><code>upstream_origin</code></td><td>POS_TERMINAL.TXN_LINE (Oracle, store server) → <code>stg_pos_line</code></td></tr>
+<tr><td><code>job_name / version</code></td><td>ETL_SALES_DAILY / v4.2</td></tr>
+<tr><td><code>run_id</code></td><td>2025-10-31T23:30:04-IST / batch 4127</td></tr>
+<tr><td><code>rows_affected</code></td><td>1,00,412</td></tr>
+<tr><td><code>business_rule_ref</code></td><td>BR-SALES-011 "net of discount and returns"</td></tr>
+<tr><td><code>owner</code></td><td>Merchandising Analytics (steward: category ops)</td></tr>
+<tr><td><code>downstream_objects</code></td><td><code>mart_sales.vw_category_perf</code>; <code>cube_sales</code>; reports R-118, R-204, R-311; dashboard D-07 (12 widgets)</td></tr>
+<tr><td><code>quality_rule</code></td><td>net_amount ≥ 0 AND net_amount ≤ gross_amt; threshold 99.5%</td></tr>
+</tbody></table></div>
+<p><strong>Part B — impact analysis, computed.</strong> The POS team announces that <code>return_amt</code> will change from rupees to paise from 1 December. Using the repository's forward-lineage graph, the affected downstream objects are enumerated:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Object type</th><th>Count</th><th>Rework estimate per object</th><th>Effort (days)</th></tr></thead>
+<tbody>
+<tr><td>ETL jobs</td><td>3</td><td>1.5 days</td><td>4.5</td></tr>
+<tr><td>Warehouse views</td><td>2</td><td>0.5 day</td><td>1.0</td></tr>
+<tr><td>Reports</td><td>5</td><td>0.5 day</td><td>2.5</td></tr>
+<tr><td>OLAP cube measures</td><td>1</td><td>1.0 day</td><td>1.0</td></tr>
+<tr><td>Dashboard widgets</td><td>40</td><td>0.1 day</td><td>4.0</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>51</strong></td><td>—</td><td><strong>13.0</strong></td></tr>
+</tbody></table></div>
+<p><strong>Without lineage.</strong> The team must inspect all 240 objects in the warehouse by hand to find the 51 affected ones. At an average of 0.25 day per object to inspect and confirm: \( 240 \times 0.25 = 60 \) days. Effort ratio:
+\[ \frac{60}{13} = 4.6\times \]</p>
+<p><strong>Interpretation.</strong> Lineage turns a 60-day manual audit into a 13-day planned change, and it also prevents the worse outcome — shipping the change and discovering the breakage when a board report is 100× wrong, because a paise value was summed as if it were rupees. Note the estimate is dominated by the long tail of dashboard widgets: breadth, not depth, is what makes impact analysis expensive without a graph.</p>
+</div>
+
+<h3>7.5 Metadata management</h3>
+
+<p>Managing metadata means four ongoing activities:</p>
+<ol>
+<li><strong>Capture</strong> — harvest technical metadata automatically from information schemas and ETL engines; capture mappings at design time in the modelling tool, not in a spreadsheet afterwards.</li>
+<li><strong>Curate</strong> — assign a named owner to every subject area and every metric; publish definitions; retire stale entries. A catalogue with 40% unowned datasets is worse than none, because users learn to distrust it.</li>
+<li><strong>Integrate</strong> — link business metadata to technical objects so that searching for "net sales" takes a user to the column, the formula and the reports that use it.</li>
+<li><strong>Govern</strong> — a change process for definitions, classification of personal and sensitive data, retention rules, and periodic review. Metadata management without authority is a documentation hobby.</li>
+</ol>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"Metadata is the data dictionary, and the database generates it."</em> The database generates structure only. Mappings, definitions, lineage and quality rules must be captured deliberately.</li>
+<li><em>"Lineage is a diagram for presentations."</em> It must be machine-readable and queryable, or it cannot support impact analysis.</li>
+<li><em>"Business metadata is a nice-to-have."</em> It is the mechanism by which two departments stop reporting two numbers.</li>
+<li><em>"Operational metadata is for the ops team only."</em> Data-quality scores derived from it are what let a user judge whether today's number is trustworthy.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>Backward lineage answers "where did this come from" (root-cause analysis); forward lineage answers "what will this change affect" (impact analysis). Reversing the two loses the marks even if both terms are defined correctly. Also, when asked "why is metadata important in a data warehouse", do not answer only with "documentation" — the three strong answers are trust and interpretability, impact analysis and change management, and operational monitoring and audit compliance.</p></div>
+
+<details><summary>Solved problem — measure business-metadata coverage and size the remediation effort</summary><div class="details-body">
+<p><strong>Given.</strong> The warehouse has 4,000 columns. The catalogue shows that 3,100 columns have an owner, a business name and a definition. Governance requires 90% coverage before the warehouse can be certified for regulatory reporting. A steward can document 15 columns per working day.</p>
+<p><strong>Step 1 — current coverage.</strong> \( \frac{3{,}100}{4{,}000} \times 100 = 77.5\% \).</p>
+<p><strong>Step 2 — columns required at the 90% target.</strong> \( 0.90 \times 4{,}000 = 3{,}600 \).</p>
+<p><strong>Step 3 — gap.</strong> \( 3{,}600 - 3{,}100 = 500 \) columns.</p>
+<p><strong>Step 4 — effort.</strong> \( \frac{500}{15} = 33.3 \) steward-days, i.e. about 7 working weeks for one steward, or 2 weeks with four stewards working in parallel.</p>
+<p><strong>Interpretation.</strong> The arithmetic is easy; the hard part is that documentation effort must be prioritised, not spread evenly. Ranking the 500 columns by downstream use — how many reports and dashboards read them, taken from lineage — typically shows that 120 columns account for most consumption. Documenting those 120 first reaches 80% of the <em>risk</em> in 8 steward-days, long before the 90% coverage target is met. Coverage percentage and risk coverage are different metrics, and the second is the one that protects the certification.</p>
+</div></details>
+
+<h2 id="reporting">8. Reporting, Query Tools and Applications</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Distinguish scheduled reporting, analytical reporting, ad hoc query, dashboards and self-service BI.</li>
+<li>Explain the role of a semantic layer, and why business logic must not live in reports.</li>
+<li>Write a reporting query using <code>HAVING</code>, a correlated subquery and a window function.</li>
+<li>Relate the warehouse to DSS and BI, and choose the right visualisation for a question.</li>
+</ul>
+
+<h3>8.1 The reporting landscape</h3>
+
+<p>Reporting tools differ along three axes: <em>who authors the query</em> (developer, power user, business user), <em>when it runs</em> (scheduled, on demand, continuous), and <em>how the output is shaped</em> (tabular, graphical, interactive). The categories below are the standard ones and map cleanly onto those axes.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Category</th><th>Authored by</th><th>Timing</th><th>Output</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Standard / scheduled report</td><td>IT or BI developer</td><td>Batch schedule (daily/weekly/monthly)</td><td>Fixed-layout tabular report, often PDF/Excel</td><td>Daily store sales flash; monthly GST summary</td></tr>
+<tr><td>Parameterised report</td><td>BI developer</td><td>On demand, user supplies parameters</td><td>Same layout, filtered content</td><td>Sales for a chosen store and date range</td></tr>
+<tr><td>Analytical report</td><td>Analyst</td><td>On demand</td><td>Multi-dimensional cross-tab with drill and totals</td><td>Margin by category × zone × quarter</td></tr>
+<tr><td>Ad hoc query</td><td>Power user</td><td>On demand, one-off</td><td>Free-form result set</td><td>"Which SKUs had &gt;20% return rate last month?"</td></tr>
+<tr><td>Dashboard / scorecard</td><td>BI developer</td><td>Continuous, auto-refresh</td><td>KPI tiles, gauges, sparklines, alerts</td><td>Operations cockpit: sales, footfall, stock-outs</td></tr>
+<tr><td>Self-service BI</td><td>Business user</td><td>On demand</td><td>Drag-and-drop visual, shareable</td><td>Category manager builds their own view</td></tr>
+<tr><td>Embedded analytics</td><td>Application developer</td><td>On demand, in context</td><td>Chart inside an operational app</td><td>Credit officer sees a customer's 12-month spend trend</td></tr>
+<tr><td>Data mining / predictive</td><td>Data scientist</td><td>Batch model scoring</td><td>Scores, segments, model output table</td><td>Churn probability per subscriber</td></tr>
+</tbody></table></div>
+
+<h3>8.2 The semantic layer</h3>
+
+<p>Between the warehouse and the reporting tool sits a semantic (presentation) layer that exposes business entities — Customer, Product, Sale, Margin — with the joins, hierarchies, filters, row-level security and calculations pre-defined. Its purpose is <em>define once, use everywhere</em>. Without it, every report re-implements "gross margin", and the implementations drift: one includes freight, another does not, one uses list price, another net price. The semantic layer is also where row-level security lives, so a store manager querying the same dashboard sees only their store.</p>
+
+<p>The architectural rule: <strong>reports contain no business logic beyond formatting.</strong> Anything a user could argue about must be defined upstream, versioned, and owned.</p>
+
+<h3>8.3 BI, DSS and the decision cycle</h3>
+
+<p>A <strong>decision support system</strong> is the broader construct: data plus models plus interface, used to support a decision that is semi-structured or unstructured. The warehouse supplies the data component. <strong>Business intelligence</strong> is the discipline and toolset for collecting, integrating, analysing and presenting that data — reporting, dashboards, ad hoc query, OLAP and increasingly predictive analytics. The distinction worth stating: DSS is a class of <em>system</em> aimed at a decision; BI is a class of <em>capability</em> aimed at visibility. Data mining and machine learning extend both from describing what happened to predicting what will.</p>
+
+<p>A useful frame for exam answers is the four levels of analytical question: <em>descriptive</em> (what happened — reporting), <em>diagnostic</em> (why — drill-down, OLAP), <em>predictive</em> (what will happen — mining, forecasting), <em>prescriptive</em> (what should we do — optimisation). The warehouse is the foundation of all four; the reporting layer mainly serves the first two.</p>
+
+<h3>8.4 Visualisation choices</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Question shape</th><th>Correct visual</th><th>Common error</th></tr></thead>
+<tbody>
+<tr><td>Trend over time</td><td>Line chart</td><td>Bar chart with 36 monthly bars — unreadable</td></tr>
+<tr><td>Comparison across categories</td><td>Horizontal bar, sorted by value</td><td>Pie chart with 14 slices</td></tr>
+<tr><td>Part-to-whole</td><td>Stacked bar or treemap</td><td>Pie chart for small differences</td></tr>
+<tr><td>Distribution</td><td>Histogram, box plot</td><td>Averages only, hiding the spread</td></tr>
+<tr><td>Correlation</td><td>Scatter plot</td><td>Two separate line charts implying causality</td></tr>
+<tr><td>Geographic pattern</td><td>Choropleth or symbol map</td><td>Map when a sorted bar would be clearer</td></tr>
+<tr><td>Single KPI against target</td><td>Scorecard with variance and sparkline</td><td>Gauge that consumes space for one number</td></tr>
+<tr><td>Ranked exceptions</td><td>Table with conditional formatting</td><td>Colour-only encoding, inaccessible to colour-blind users</td></tr>
+</tbody></table></div>
+
+<h3>8.5 A worked reporting query</h3>
+
+<p>The requirement, stated as a business question: <em>"Identify high-value customers — those with at least three orders in the year whose total spend exceeds 1.25 times the average customer's total spend — and rank them."</em> This is a classic composite requirement: an aggregate filter (<code>HAVING</code>), a comparison to a computed benchmark (subquery), and a ranking (window function).</p>
+
+<p><strong>Given data</strong> for financial year 2025-26, six loyalty customers:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>customer_key</th><th>customer</th><th>orders</th><th>individual order values (₹)</th><th>total spend (₹)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Meera Nair</td><td>3</td><td>40,000; 25,000; 15,000</td><td>80,000</td></tr>
+<tr><td>2</td><td>Arjun Rao</td><td>4</td><td>20,000; 10,000; 5,000; 15,000</td><td>50,000</td></tr>
+<tr><td>3</td><td>Kavya Iyer</td><td>2</td><td>60,000; 20,000</td><td>80,000</td></tr>
+<tr><td>4</td><td>Rohit Sharma</td><td>5</td><td>12,000; 8,000; 6,000; 4,000; 2,000</td><td>32,000</td></tr>
+<tr><td>5</td><td>Fatima Sheikh</td><td>3</td><td>30,000; 30,000; 30,000</td><td>90,000</td></tr>
+<tr><td>6</td><td>Vikram Desai</td><td>1</td><td>45,000</td><td>45,000</td></tr>
+</tbody></table></div>
+
+<div class="codeblock"><div class="codeblock-header"><span class="lang">SQL</span><span class="file">high_value_customers.sql</span></div><pre><code class="language-sql">WITH cust_year AS (
+    SELECT f.customer_key,
+           c.customer_name,
+           COUNT(DISTINCT f.receipt_no)   AS order_count,
+           SUM(f.net_amount)              AS total_spend
+    FROM   fact_sales  f
+    JOIN   dim_customer c ON c.customer_key = f.customer_key
+    JOIN   dim_date     d ON d.date_key     = f.date_key
+    WHERE  d.fin_year = '2025-26'
+      AND  f.customer_key &lt;&gt; 0              -- exclude the 'unknown/walk-in' row
+    GROUP  BY f.customer_key, c.customer_name
+    HAVING COUNT(DISTINCT f.receipt_no) &gt;= 3  -- frequency test
+)
+SELECT cy.customer_name,
+       cy.order_count,
+       cy.total_spend,
+       ROUND(cy.total_spend
+             / (SELECT AVG(total_spend) FROM cust_year), 4) AS multiple_of_avg,
+       RANK() OVER (ORDER BY cy.total_spend DESC)          AS spend_rank
+FROM   cust_year cy
+WHERE  cy.total_spend &gt; 1.25 * (SELECT AVG(total_spend) FROM cust_year)
+ORDER  BY cy.total_spend DESC;</code></pre></div>
+
+<p>Read the query in four layers, because each layer is a mark in an exam answer: the CTE aggregates to customer level and applies the frequency test in <code>HAVING</code>; the subquery <code>(SELECT AVG(total_spend) FROM cust_year)</code> computes the benchmark over the <em>unfiltered</em> customer set; the <code>WHERE</code> clause applies the value test against 1.25 × that benchmark; and <code>RANK()</code> orders the survivors.</p>
+
+<p><strong>Step 1 — grand total and average.</strong>
+\[ \text{Total} = 80{,}000 + 50{,}000 + 80{,}000 + 32{,}000 + 90{,}000 + 45{,}000 = 3{,}77{,}000 \]
+\[ \text{Average per customer} = \frac{3{,}77{,}000}{6} = 62{,}833.33 \]</p>
+
+<p><strong>Step 2 — the threshold.</strong>
+\[ T = 1.25 \times 62{,}833.33 = 78{,}541.67 \]</p>
+
+<p><strong>Step 3 — apply the aggregate filters to each customer.</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Customer</th><th>Orders</th><th>Total (₹)</th><th>Orders ≥ 3?</th><th>Total &gt; 78,541.67?</th><th>Selected</th></tr></thead>
+<tbody>
+<tr><td>Meera Nair</td><td>3</td><td>80,000</td><td>Yes</td><td>Yes (1.273×)</td><td><strong>Yes</strong></td></tr>
+<tr><td>Arjun Rao</td><td>4</td><td>50,000</td><td>Yes</td><td>No (0.796×)</td><td>No</td></tr>
+<tr><td>Kavya Iyer</td><td>2</td><td>80,000</td><td><strong>No</strong></td><td>Yes (1.273×)</td><td>No</td></tr>
+<tr><td>Rohit Sharma</td><td>5</td><td>32,000</td><td>Yes</td><td>No (0.509×)</td><td>No</td></tr>
+<tr><td>Fatima Sheikh</td><td>3</td><td>90,000</td><td>Yes</td><td>Yes (1.432×)</td><td><strong>Yes</strong></td></tr>
+<tr><td>Vikram Desai</td><td>1</td><td>45,000</td><td>No</td><td>No (0.716×)</td><td>No</td></tr>
+</tbody></table></div>
+
+<p>Sample multiple check: Fatima \( = \frac{90{,}000}{62{,}833.33} = 1.4324 \); Meera \( = \frac{80{,}000}{62{,}833.33} = 1.2732 \).</p>
+
+<p><strong>Step 4 — final result with rank.</strong> Ranks over the whole population: Fatima 90,000 (rank 1); Meera 80,000 and Kavya 80,000 tie (rank 2); Arjun 50,000 (rank 4 — because <code>RANK</code> skips the tied position); Vikram 45,000 (rank 5); Rohit 32,000 (rank 6).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>customer_name</th><th>order_count</th><th>total_spend</th><th>multiple_of_avg</th><th>spend_rank</th></tr></thead>
+<tbody>
+<tr><td>Fatima Sheikh</td><td>3</td><td>90,000</td><td>1.4324</td><td>1</td></tr>
+<tr><td>Meera Nair</td><td>3</td><td>80,000</td><td>1.2732</td><td>2</td></tr>
+</tbody></table></div>
+
+<p><strong>Interpretation.</strong> Two customers qualify, which is \( \frac{2}{6} = 33.3\% \) of the base, holding \( \frac{1{,}70{,}000}{3{,}77{,}000} = 45.1\% \) of revenue — a concentration worth acting on. Note the two deliberate teaching points in the data. First, <strong>Kavya Iyer is excluded despite matching Meera's spend exactly</strong>: the <code>HAVING order_count &gt;= 3</code> condition is a frequency test, not a value test, and this is why the requirement was stated as two conditions. Second, the benchmark is computed over the whole customer set, not over the filtered set — computing the average <em>after</em> filtering would raise the threshold and change the answer, a subtle error that changes which customers get targeted.</p>
+
+<h3>8.6 Business use cases</h3>
+
+<ul>
+<li><strong>Retail:</strong> daily sales flash by store; category margin and shrink; stock-out and ageing reports; promotion lift with a like-for-like baseline; loyalty cohort retention.</li>
+<li><strong>Banking:</strong> branch and RM productivity; NPA classification and provisioning; product-wise profitability; regulatory returns (CRAR, large exposures); fraud alerts.</li>
+<li><strong>Telecom:</strong> ARPU by circle and plan; churn and win-back lists; recharge funnel; network-quality versus complaint correlation.</li>
+<li><strong>E-commerce:</strong> funnel conversion by step; seller scorecards; return-rate by category; cohort LTV; campaign attribution.</li>
+<li><strong>Healthcare:</strong> occupancy and length of stay; readmission rates by department; claim turnaround; pharmacy consumption versus protocol.</li>
+</ul>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"A dashboard is a report."</em> A report answers a defined question on a schedule; a dashboard monitors a set of KPIs continuously and is designed for scanning, not reading.</li>
+<li><em>"More charts means better BI."</em> A dashboard with 30 tiles is a data dump; the useful number is usually five to nine.</li>
+<li><em>"<code>WHERE</code> and <code>HAVING</code> are interchangeable."</em> <code>WHERE</code> filters rows before grouping, <code>HAVING</code> filters groups after aggregation. Putting an aggregate condition in <code>WHERE</code> is a syntax error, and putting a row filter in <code>HAVING</code> is a performance error.</li>
+<li><em>"Self-service BI removes the need for a semantic layer."</em> It increases the need, because users will otherwise invent their own definitions at scale.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>If a question says "write a query to find customers whose total purchases exceed the average", the examiner is testing whether you know that the benchmark must come from a <em>subquery or CTE over the unfiltered set</em>. Computing the average inside the same <code>GROUP BY</code> produces a meaningless comparison. Also state explicitly whether the benchmark is per-customer average or per-order average — the two give different answers and the question often hinges on it.</p></div>
+<h2 id="olap">9. OLAP and Multidimensional Data Analysis</h2>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>State the characteristics of OLAP and the FASMI test.</li>
+<li>Perform roll-up, drill-down, slice, dice and pivot on a given cube and produce the resulting table.</li>
+<li>Explain concept hierarchies, cubes and cuboids, and compute the number of cuboids for n dimensions and for hierarchical dimensions.</li>
+<li>Compare MOLAP, ROLAP and HOLAP, and OLAP with OLTP.</li>
+</ul>
+
+<h3>9.1 What OLAP is</h3>
+
+<div class="box def"><span class="box-label">Definition</span><p><strong>OLAP (Online Analytical Processing)</strong> is the class of technologies that presents data as a logical multidimensional cube, so that users can aggregate, disaggregate, filter and re-orient it interactively along business dimensions. The widely used acceptance test is <strong>FASMI</strong>: <em>Fast</em> (most queries answered in a few seconds), <em>Analysis</em> (business logic and statistics can be applied), <em>Shared</em> (multi-user with security), <em>Multidimensional</em> (a true dimensional concept view), and <em>Information</em> (access to all data and derived measures, without volume limits).</p></div>
+
+<p>The essential idea is that a business fact has many simultaneous dimensions. "Sales of ₹140 lakh of Food in North India in Q2" is one cell in a cube whose axes are Time, Product and Region. A relational table stores that cell in a row and forces you to reconstruct the axes with joins and <code>GROUP BY</code>; a cube exposes the axes directly, so the user navigates instead of querying. Everything OLAP does is an operation on that cube.</p>
+
+<h3>9.2 Cubes, cells and concept hierarchies</h3>
+
+<p>A <strong>cube</strong> is the logical structure: n dimensions (the axes) and one or more measures (the cell contents). Despite the name, a cube may have any number of dimensions — "hypercube" or "multidimensional array" is more accurate. Its size in cells is the product of dimension cardinalities:</p>
+
+\[ \text{Cells} = \prod_{i=1}^{n} |D_i| \]
+
+<p>A <strong>concept hierarchy</strong> organises the values of a dimension from coarse to fine: Day → Month → Quarter → Year; SKU → Subcategory → Category → Department; Store → City → State → Zone. Hierarchies are what make roll-up and drill-down possible and are the reason OLAP is more than a pivot table over raw rows — the tool knows that "Q2" contains April, May and June, so it can navigate without being told.</p>
+
+<p>A <strong>cuboid</strong> is one particular aggregation of the cube: the base cube itself (all dimensions present at full detail) or any of its aggregates (some dimensions collapsed to subtotals or dropped entirely). A <strong>materialised</strong> cuboid is one that has been pre-computed and stored. The set of all cuboids, materialised or not, is the <strong>lattice</strong> of the cube.</p>
+
+<h3>9.3 The five operations</h3>
+
+<p>All examples below use one base cube with three dimensions and one measure. <strong>Measure:</strong> sales in ₹ lakh. <strong>Time</strong> = {Q1, Q2, Q3, Q4}; <strong>Region</strong> = {North, South}; <strong>Product</strong> = {Food, Apparel}.</p>
+
+<p><strong>Base cube (16 cells, 4 × 2 × 2):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Quarter</th><th>Region</th><th>Food</th><th>Apparel</th><th>Quarter total</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>North</td><td>120</td><td>80</td><td>200</td></tr>
+<tr><td>Q1</td><td>South</td><td>90</td><td>60</td><td>150</td></tr>
+<tr><td>Q2</td><td>North</td><td>140</td><td>90</td><td>230</td></tr>
+<tr><td>Q2</td><td>South</td><td>100</td><td>70</td><td>170</td></tr>
+<tr><td>Q3</td><td>North</td><td>130</td><td>85</td><td>215</td></tr>
+<tr><td>Q3</td><td>South</td><td>95</td><td>65</td><td>160</td></tr>
+<tr><td>Q4</td><td>North</td><td>160</td><td>110</td><td>270</td></tr>
+<tr><td>Q4</td><td>South</td><td>120</td><td>80</td><td>200</td></tr>
+<tr><td><strong>Year</strong></td><td><strong>North</strong></td><td><strong>550</strong></td><td><strong>365</strong></td><td><strong>915</strong></td></tr>
+<tr><td><strong>Year</strong></td><td><strong>South</strong></td><td><strong>405</strong></td><td><strong>275</strong></td><td><strong>680</strong></td></tr>
+<tr><td><strong>Year</strong></td><td><strong>All</strong></td><td><strong>955</strong></td><td><strong>640</strong></td><td><strong>1,595</strong></td></tr>
+</tbody></table></div>
+
+<h4>(1) Roll-up</h4>
+<p>Roll-up moves <em>up</em> a concept hierarchy, or removes a dimension, replacing detail with a coarser aggregate. Mathematically it is a <code>GROUP BY</code> that drops one or more axes.</p>
+<p><em>Operation:</em> roll up on Product (drop the Product axis), keeping Time × Region.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Quarter</th><th>North</th><th>South</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>120 + 80 = 200</td><td>90 + 60 = 150</td><td>350</td></tr>
+<tr><td>Q2</td><td>140 + 90 = 230</td><td>100 + 70 = 170</td><td>400</td></tr>
+<tr><td>Q3</td><td>130 + 85 = 215</td><td>95 + 65 = 160</td><td>375</td></tr>
+<tr><td>Q4</td><td>160 + 110 = 270</td><td>120 + 80 = 200</td><td>470</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>915</strong></td><td><strong>680</strong></td><td><strong>1,595</strong></td></tr>
+</tbody></table></div>
+<p>Check: \( 200 + 150 = 350 \), \( 915 + 680 = 1{,}595 \), and \( 350 + 400 + 375 + 470 = 1{,}595 \). Rolling up on Time as well (Year → All) collapses everything to the single cell 1,595.</p>
+
+<h4>(2) Drill-down</h4>
+<p>Drill-down is the inverse: it moves <em>down</em> a hierarchy, replacing an aggregate with its components. It is the operation that answers "why".</p>
+<p><em>Operation:</em> start at the cell (Q2, North, Food) = 140 and drill down on Time to the month level, using the hierarchy Year → Quarter → Month.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Month (in Q2)</th><th>Region</th><th>Product</th><th>Sales (₹ lakh)</th></tr></thead>
+<tbody>
+<tr><td>April</td><td>North</td><td>Food</td><td>45</td></tr>
+<tr><td>May</td><td>North</td><td>Food</td><td>50</td></tr>
+<tr><td>June</td><td>North</td><td>Food</td><td>45</td></tr>
+<tr><td><strong>Q2 total</strong></td><td><strong>North</strong></td><td><strong>Food</strong></td><td><strong>140</strong></td></tr>
+</tbody></table></div>
+<p>Check: \( 45 + 50 + 45 = 140 \) ✓. The interpretation is the point of the operation: the quarter's strength is evenly spread, with a mild peak in May — not driven by a single promotional month. Drilling down further to day level, or across to a different dimension (Product → Subcategory), is the same operation on a different hierarchy.</p>
+
+<h4>(3) Slice</h4>
+<p>A slice fixes <em>one</em> dimension to a single value, producing an (n−1)-dimensional sub-cube. It is a selection, not an aggregation.</p>
+<p><em>Operation:</em> slice on Time = Q2.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Region</th><th>Food</th><th>Apparel</th><th>Row total</th></tr></thead>
+<tbody>
+<tr><td>North</td><td>140</td><td>90</td><td>230</td></tr>
+<tr><td>South</td><td>100</td><td>70</td><td>170</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>240</strong></td><td><strong>160</strong></td><td><strong>400</strong></td></tr>
+</tbody></table></div>
+<p>Four cells remain, matching the Q2 row total of 400 from the base cube. The slice is a <em>2-D</em> cube: the Time axis has been reduced to a point, so the result is a Region × Product matrix.</p>
+
+<h4>(4) Dice</h4>
+<p>Dice fixes <em>two or more</em> dimensions to a set of values (not necessarily a single value), producing a smaller sub-cube of the same dimensionality. Formally it is a selection of a sub-box.</p>
+<p><em>Operation:</em> dice with Time ∈ {Q3, Q4} and Region = {North}.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Quarter</th><th>Region</th><th>Food</th><th>Apparel</th><th>Row total</th></tr></thead>
+<tbody>
+<tr><td>Q3</td><td>North</td><td>130</td><td>85</td><td>215</td></tr>
+<tr><td>Q4</td><td>North</td><td>160</td><td>110</td><td>270</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>North</strong></td><td><strong>290</strong></td><td><strong>195</strong></td><td><strong>485</strong></td></tr>
+</tbody></table></div>
+<p>Check: \( 130 + 160 = 290 \); \( 85 + 110 = 195 \); \( 290 + 195 = 485 \), which equals \( 215 + 270 \). A dice that fixes every dimension to a single value degenerates to selecting one cell.</p>
+
+<h4>(5) Pivot (rotate)</h4>
+<p>Pivot re-orients the cube — it changes which dimension is on the rows and which on the columns, without changing any value. It is a presentation operation and is the one users notice most.</p>
+<p><em>Operation:</em> on the Q2 slice, move Region from rows to columns and Product from columns to rows.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Product</th><th>North</th><th>South</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Food</td><td>140</td><td>100</td><td>240</td></tr>
+<tr><td>Apparel</td><td>90</td><td>70</td><td>160</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>230</strong></td><td><strong>170</strong></td><td><strong>400</strong></td></tr>
+</tbody></table></div>
+<p>The cell values are identical to the slice — 140, 100, 90, 70 — and the totals are identical too (240, 160, 230, 170, 400). Only the arrangement changed. This is why a pivot cannot produce a new insight on its own; it makes an existing pattern legible.</p>
+
+<div class="box example"><span class="box-label">Worked example — a full five-operation walkthrough with interpretation</span>
+<p><strong>Business question.</strong> The Chief Merchandising Officer says: "North India Food delivered 140 lakh in Q2. Is that good, and where is the risk in the second half?"</p>
+<p><strong>Step 1 — roll up to see the whole picture.</strong> Dropping Product gives North = 200, 230, 215, 270 for Q1–Q4, total 915. North is \( \frac{915}{1{,}595} = 57.4\% \) of the business.</p>
+<p><strong>Step 2 — drill down on Q2 North Food.</strong> April 45, May 50, June 45 — no single month carries the quarter, so the 140 is a run-rate, not an event.</p>
+<p><strong>Step 3 — slice on Q4 to compare the current quarter.</strong> Q4 North Food = 160, i.e. \( \frac{160}{140} = 1.143 \), a 14.3% increase over Q2. On the same slice, North Apparel rises from 90 to 110, a \( \frac{110-90}{90} = 22.2\% \) increase. Apparel is growing faster.</p>
+<p><strong>Step 4 — dice to isolate the risk window.</strong> Q3 + Q4 in North = 485, versus Q1 + Q2 in North = \( 200 + 230 = 430 \). Second half is \( \frac{485}{430} = 1.128 \), i.e. 12.8% stronger.</p>
+<p><strong>Step 5 — pivot to present.</strong> Rotating the Q4 slice puts Region on the columns, giving the CMO a two-column table by product.</p>
+<p><strong>Interpretation.</strong> The answer to the CMO is quantitative and actionable: Q2's 140 is a stable run-rate rather than a spike; H2 is 12.8% stronger than H1; and the mix is shifting toward Apparel, which is growing 22.2% against Food's 14.3%. The recommended action — protect Food's availability because it is 60.1% of North revenue (\( \frac{550}{915} \)) while planning assortment investment for Apparel — could not have been stated from the single cell 140. That is the entire argument for OLAP: the operations are trivial, and the analytical sequence is what produces the insight.</p>
+</div>
+
+<h3>9.4 Counting cuboids</h3>
+
+<p>For \( n \) dimensions, each dimension in a cuboid is either present at full detail or collapsed. That gives two choices per dimension:</p>
+
+\[ \text{Cuboids}(n) = 2^{n} \]
+
+<p>The base cube is the cuboid where all dimensions are present; the apex is the single grand-total cell where all are collapsed. So the lattice contains \( 2^{n} \) cuboids, of which \( 2^{n} - 1 \) are aggregates of the base.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>n</th><th>Cuboids \(2^{n}\)</th><th>Comment</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>8</td><td>Our example cube: 1 base + 3 one-dimension aggregates + 3 two-dimension + 1 apex</td></tr>
+<tr><td>4</td><td>16</td><td>Still trivially materialisable</td></tr>
+<tr><td>10</td><td>1,024</td><td>Selective materialisation becomes necessary</td></tr>
+<tr><td>20</td><td>10,48,576</td><td>Only a few percent of cuboids are ever materialised</td></tr>
+</tbody></table></div>
+
+<p>Verify the \( n = 3 \) case by enumeration: all-present {T,R,P}; two-present {T,R}, {T,P}, {R,P}; one-present {T}, {R}, {P}; none-present {}. That is \( 1 + 3 + 3 + 1 = 8 \) ✓.</p>
+
+<p><strong>With concept hierarchies</strong> the count is larger, because "collapsing" a dimension is not binary — a dimension with \( L_i \) levels can be aggregated to any of its levels. The number of aggregation choices for dimension \( i \) is \( L_i + 1 \) (the \( L_i \) levels plus the ALL level):</p>
+
+\[ \text{Cuboids} = \prod_{i=1}^{n} (L_i + 1) \]
+
+<div class="box example"><span class="box-label">Worked example — cuboid count with and without hierarchies</span>
+<p><strong>Given.</strong> A retail cube with four dimensions and their hierarchies:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Dimension</th><th>Hierarchy (coarse → fine)</th><th>Levels \(L_i\)</th><th>Choices \(L_i+1\)</th></tr></thead>
+<tbody>
+<tr><td>Time</td><td>Year → Quarter → Month → Day</td><td>4</td><td>5</td></tr>
+<tr><td>Product</td><td>Category → Subcategory → SKU</td><td>3</td><td>4</td></tr>
+<tr><td>Store</td><td>Zone → State → City → Store</td><td>4</td><td>5</td></tr>
+<tr><td>Channel</td><td>Channel (no hierarchy)</td><td>1</td><td>2</td></tr>
+</tbody></table></div>
+<p><strong>Step 1 — flat count.</strong> \( 2^{4} = 16 \) cuboids.</p>
+<p><strong>Step 2 — hierarchical count.</strong>
+\[ 5 \times 4 \times 5 \times 2 = 200 \text{ cuboids} \]</p>
+<p><strong>Step 3 — ratio.</strong> \( \frac{200}{16} = 12.5\times \) more cuboids than the flat formula suggests.</p>
+<p><strong>Step 4 — storage implication.</strong> Suppose the base cube has \( 4 \times 12 \times 40 \times 3 = 5{,}760 \) detail cells... take a realistic case instead: 3 years × 365 days = 1,095 day values, 4,000 SKUs, 100 stores, 3 channels → \( 1{,}095 \times 4{,}000 \times 100 \times 3 = 1{,}314 \times 10^{6} \) cells, i.e. about 1.31 billion base cells. At 8 bytes per cell that is \( 9.8 \) GB for the base cube alone. Materialising all 200 cuboids is clearly infeasible; even the flat 16 would multiply storage several-fold.</p>
+<p><strong>Step 5 — practical rule.</strong> Materialise the cuboids that cover the large majority of queries. If analysis shows that 20 of the 200 cuboids answer 95% of requests, store those: cost is bounded, and the remaining 5% of queries are answered by aggregating from the nearest materialised ancestor, which is slower but correct.</p>
+<p><strong>Interpretation.</strong> The \( 2^n \) formula is what you write in an exam; the \( \prod (L_i+1) \) formula is what a real cube designer uses, because real dimensions have hierarchies. State both and note that the choice of which cuboids to materialise is a cost-benefit problem, not a mathematical one.</p>
+</div>
+
+<h3>9.5 MOLAP, ROLAP and HOLAP</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Aspect</th><th>MOLAP</th><th>ROLAP</th><th>HOLAP</th></tr></thead>
+<tbody>
+<tr><td>Storage of data</td><td>Proprietary multidimensional array (cube file / in-memory)</td><td>Relational tables in the warehouse</td><td>Detail in relational tables, aggregates in a cube</td></tr>
+<tr><td>Aggregates</td><td>Pre-computed and stored in the cube</td><td>Materialised views / aggregate tables, or computed on the fly</td><td>Pre-computed aggregates in the cube only</td></tr>
+<tr><td>Query speed</td><td>Fastest for aggregate queries</td><td>Good, depends on the relational engine and indexes</td><td>Fast for aggregates, relational speed for detail</td></tr>
+<tr><td>Data volume limit</td><td>Bounded by cube size; large cubes need careful design</td><td>Scales to very large volumes</td><td>High — detail is not in the cube</td></tr>
+<tr><td>Freshness</td><td>Requires cube processing; latency in minutes to hours</td><td>As fresh as the tables — can be near real time</td><td>Aggregates lag; detail is current</td></tr>
+<tr><td>Detail drill-through</td><td>Limited unless detail is also stored</td><td>Full, since all detail is relational</td><td>Full, via the relational detail</td></tr>
+<tr><td>Storage overhead</td><td>High (data duplicated from the warehouse)</td><td>Lowest</td><td>Moderate</td></tr>
+<tr><td>SQL access</td><td>Requires MDX or a proprietary API</td><td>Native SQL — any tool can connect</td><td>MDX for aggregates, SQL for detail</td></tr>
+<tr><td>Typical products</td><td>Microsoft SSAS (MOLAP mode), Oracle Essbase</td><td>Any RDBMS + star schema; ClickHouse, Druid, Pinot for scale</td><td>SSAS (HOLAP mode), AtScale-style virtual cubes</td></tr>
+<tr><td>Best when</td><td>Aggregate-heavy analysis on a bounded, stable dataset</td><td>Very large or rapidly changing data; SQL-standard tooling required</td><td>Mixed workload: heavy aggregates plus occasional detail drill-through</td></tr>
+</tbody></table></div>
+
+<h3>9.6 OLAP versus OLTP, revisited</h3>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Aspect</th><th>OLTP</th><th>OLAP</th></tr></thead>
+<tbody>
+<tr><td>Question answered</td><td>"Record this transaction"</td><td>"What is the pattern across transactions?"</td></tr>
+<tr><td>Data model</td><td>Normalised entities and relationships</td><td>Multidimensional cube over star/snowflake</td></tr>
+<tr><td>Query style</td><td>Point lookup, single row, by key</td><td>Aggregation across many rows, few keys</td></tr>
+<tr><td>Rows examined per query</td><td>Tens</td><td>Millions</td></tr>
+<tr><td>Response expectation</td><td>Milliseconds</td><td>Seconds (FASMI's "Fast")</td></tr>
+<tr><td>Writes</td><td>Frequent, small, concurrent</td><td>Bulk load / cube processing, batch</td></tr>
+<tr><td>History</td><td>Current state only</td><td>Multi-year, time-variant</td></tr>
+<tr><td>Redundancy</td><td>Eliminated</td><td>Deliberate (pre-aggregation, denormalisation)</td></tr>
+<tr><td>Users</td><td>Many operational staff</td><td>Fewer analysts and managers</td></tr>
+<tr><td>Optimisation</td><td>Indexes, short transactions, high concurrency</td><td>Pre-computed aggregates, bitmap/columnar scans, partitioning</td></tr>
+</tbody></table></div>
+
+<h3>Common misconceptions</h3>
+<ul>
+<li><em>"Slice and dice are the same thing."</em> A slice fixes one dimension to one value, reducing dimensionality by one; a dice fixes two or more dimensions to sets of values, keeping the dimensionality. If the result is still n-dimensional, it is a dice.</li>
+<li><em>"Roll-up and drill-down are just GROUP BY."</em> In SQL terms they can be expressed that way, but the OLAP distinction is that they follow a declared <em>hierarchy</em> — Q2 to months is drill-down, Q2 to a different quarter is not.</li>
+<li><em>"A cube must have three dimensions."</em> The name is historical; cubes routinely have 5–20 dimensions.</li>
+<li><em>"MOLAP is always faster, so always use it."</em> MOLAP wins on aggregates and loses on volume, freshness and detail drill-through. HOLAP exists precisely because the trade-off is workload-dependent.</li>
+<li><em>"\( 2^n \) cuboids are all materialised."</em> At \( n = 20 \) that is over a million; a well-designed cube materialises a small, chosen subset.</li>
+</ul>
+
+<div class="box warn"><span class="box-label">Exam trap</span><p>When asked to "illustrate roll-up, drill-down, slice, dice and pivot with an example", marks are awarded for showing the <em>resulting table</em> for each operation, not for defining the terms. Also be careful to state the direction of roll-up (detail → summary) and drill-down (summary → detail) correctly, and remember that pivot changes only the presentation — if you show different cell values after a pivot, you have made an error. Finally, the cuboid formula is \( 2^{n} \), where \( n \) counts dimensions including any you might think of as attributes; do not accidentally count measures.</p></div>
+
+<h3>Exam points to remember — module summary</h3>
+<ol>
+<li>The four characteristics (subject-oriented, integrated, time-variant, non-volatile) and one example each.</li>
+<li>The component chain with labelled payloads; staging's four justifications; metadata as a cross-cutting band.</li>
+<li>The ten lifecycle stages and the deliverable of each; Inmon top-down versus Kimball bottom-up.</li>
+<li>Three-tier architecture drawn from memory, with the OLAP server in the middle tier; four mart topologies.</li>
+<li>Star versus snowflake versus constellation; grain statements; Type 1/2/3 SCD with the revenue-error arithmetic.</li>
+<li>ETL versus ELT; five change-capture methods and the hard-delete blind spot; weighted data-quality score.</li>
+<li>Three metadata families; backward versus forward lineage and the impact-analysis arithmetic.</li>
+<li>Reporting categories; <code>WHERE</code> versus <code>HAVING</code>; a subquery benchmark over the unfiltered set.</li>
+<li>The five OLAP operations with result tables; \( 2^{n} \) and \( \prod(L_i+1) \) cuboid counts; MOLAP/ROLAP/HOLAP.</li>
+</ol>
+<nav class="pager" aria-label="Page navigation">
+<a href="../index.html"><span class="dir">← Previous</span><span class="ttl">Dashboard</span></a>
+<a class="next" href="../topics/module-2.html"><span class="dir">Next →</span><span class="ttl">M2 · Data Mining and Preprocessing</span></a>
+</nav>
+<footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)">
+  <p style="margin:0 0 6px"><strong style="color:var(--ink-2)">Data Warehousing and Data Mining</strong> — complete class notes and examination platform, built from the course syllabus, the lecture decks, and Han &amp; Kamber with Berson &amp; Smith as references.</p>
+  <p style="margin:0">Progress is stored in this browser only. <a href="../revision.html">Revision</a> · <a href="../practice.html">Questions</a> · <a href="../glossary.html">Glossary</a></p>
+</footer>
+</main>
+</div>
+<script>window.DWM_SEARCH = [{"title": "Learning Dashboard", "topic": "Home", "url": "index.html", "keywords": "progress dashboard overview"}, {"title": "M1 · Data Warehousing and Business Analysis", "topic": "Module 1", "url": "topics/module-1.html", "keywords": "Warehouse concepts, architecture, schemas, ETL, metadata, OLAP."}, {"title": "Module 1 — Data Warehousing Foundations", "topic": "M1", "url": "topics/module-1.html#overview", "keywords": "Module 1 — Data Warehousing Foundations"}, {"title": "1. Introduction to Data Warehousing", "topic": "M1", "url": "topics/module-1.html#intro", "keywords": "1. Introduction to Data Warehousing"}, {"title": "2. Components of a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#components", "keywords": "2. Components of a Data Warehouse"}, {"title": "3. Building a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#building", "keywords": "3. Building a Data Warehouse"}, {"title": "4. Data Warehouse Architecture", "topic": "M1", "url": "topics/module-1.html#architecture", "keywords": "4. Data Warehouse Architecture"}, {"title": "5. DBMS Schemas for Decision Support", "topic": "M1", "url": "topics/module-1.html#schemas", "keywords": "5. DBMS Schemas for Decision Support"}, {"title": "6. Data Extraction, Cleanup and Transformation Tools", "topic": "M1", "url": "topics/module-1.html#etl", "keywords": "6. Data Extraction, Cleanup and Transformation Tools"}, {"title": "7. Metadata", "topic": "M1", "url": "topics/module-1.html#metadata", "keywords": "7. Metadata"}, {"title": "8. Reporting, Query Tools and Applications", "topic": "M1", "url": "topics/module-1.html#reporting", "keywords": "8. Reporting, Query Tools and Applications"}, {"title": "9. OLAP and Multidimensional Data Analysis", "topic": "M1", "url": "topics/module-1.html#olap", "keywords": "9. OLAP and Multidimensional Data Analysis"}, {"title": "M2 · Data Mining and Preprocessing", "topic": "Module 2", "url": "topics/module-2.html", "keywords": "KDD, cleaning, transformation, reduction, discretisation, association rules."}, {"title": "Module 2 — Overview and Roadmap", "topic": "M2", "url": "topics/module-2.html#overview", "keywords": "Module 2 — Overview and Roadmap"}, {"title": "1. Introduction and Functionalities of Data Mining", "topic": "M2", "url": "topics/module-2.html#intro-dm", "keywords": "1. Introduction and Functionalities of Data Mining"}, {"title": "2. Data Preprocessing", "topic": "M2", "url": "topics/module-2.html#preprocessing", "keywords": "2. Data Preprocessing"}, {"title": "3. Data Cleaning", "topic": "M2", "url": "topics/module-2.html#cleaning", "keywords": "3. Data Cleaning"}, {"title": "4. Data Integration and Transformation", "topic": "M2", "url": "topics/module-2.html#integration", "keywords": "4. Data Integration and Transformation"}, {"title": "5. Data Reduction", "topic": "M2", "url": "topics/module-2.html#reduction", "keywords": "5. Data Reduction"}, {"title": "6. Data Discretization and Concept Hierarchy Generation", "topic": "M2", "url": "topics/module-2.html#discretization", "keywords": "6. Data Discretization and Concept Hierarchy Generation"}, {"title": "7. Architecture of a Typical Data Mining System", "topic": "M2", "url": "topics/module-2.html#dm-architecture", "keywords": "7. Architecture of a Typical Data Mining System"}, {"title": "8. Classification of Data Mining Systems", "topic": "M2", "url": "topics/module-2.html#dm-classification", "keywords": "8. Classification of Data Mining Systems"}, {"title": "9. Association Rule Mining", "topic": "M2", "url": "topics/module-2.html#association", "keywords": "9. Association Rule Mining"}, {"title": "M3 · Classification and Prediction", "topic": "Module 3", "url": "topics/module-3.html", "keywords": "Decision trees, Bayes, rules, backpropagation, SVM, KNN, evaluation, ensembles."}, {"title": "Module 3 — Overview and How to Use This Material", "topic": "M3", "url": "topics/module-3.html#overview", "keywords": "Module 3 — Overview and How to Use This Material"}, {"title": "1. Introduction: Classification versus Prediction", "topic": "M3", "url": "topics/module-3.html#intro-classification", "keywords": "1. Introduction: Classification versus Prediction"}, {"title": "2. Issues Regarding Classification and Prediction", "topic": "M3", "url": "topics/module-3.html#issues", "keywords": "2. Issues Regarding Classification and Prediction"}, {"title": "3. Classification by Decision Tree Induction", "topic": "M3", "url": "topics/module-3.html#decision-tree", "keywords": "3. Classification by Decision Tree Induction"}, {"title": "4. Introduction to Bayesian Classification", "topic": "M3", "url": "topics/module-3.html#bayesian", "keywords": "4. Introduction to Bayesian Classification"}, {"title": "5. Rule-Based Classification", "topic": "M3", "url": "topics/module-3.html#rule-based", "keywords": "5. Rule-Based Classification"}, {"title": "6. Classification by Back Propagation", "topic": "M3", "url": "topics/module-3.html#backprop", "keywords": "6. Classification by Back Propagation"}, {"title": "7. Support Vector Machines", "topic": "M3", "url": "topics/module-3.html#svm", "keywords": "7. Support Vector Machines"}, {"title": "8. Associative Classification", "topic": "M3", "url": "topics/module-3.html#associative", "keywords": "8. Associative Classification"}, {"title": "9. Lazy Learners: K-Nearest Neighbour Classification", "topic": "M3", "url": "topics/module-3.html#lazy", "keywords": "9. Lazy Learners: K-Nearest Neighbour Classification"}, {"title": "10. Other Classification Methods", "topic": "M3", "url": "topics/module-3.html#other-methods", "keywords": "10. Other Classification Methods"}, {"title": "11. Prediction: Regression and Forecasting", "topic": "M3", "url": "topics/module-3.html#prediction", "keywords": "11. Prediction: Regression and Forecasting"}, {"title": "12. Accuracy and Error Measures", "topic": "M3", "url": "topics/module-3.html#accuracy-measures", "keywords": "12. Accuracy and Error Measures"}, {"title": "13. Evaluating the Accuracy of a Classifier or Predictor", "topic": "M3", "url": "topics/module-3.html#evaluation", "keywords": "13. Evaluating the Accuracy of a Classifier or Predictor"}, {"title": "14. Ensemble Methods", "topic": "M3", "url": "topics/module-3.html#ensembles", "keywords": "14. Ensemble Methods"}, {"title": "15. Model Selection", "topic": "M3", "url": "topics/module-3.html#model-selection", "keywords": "15. Model Selection"}, {"title": "Interactive Labs", "topic": "Tools", "url": "labs.html", "keywords": "Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN."}, {"title": "SQL Playground", "topic": "Tools", "url": "sql.html", "keywords": "Run real SQL against a sample warehouse in the browser."}, {"title": "Question Bank", "topic": "Tools", "url": "practice.html", "keywords": "Short, long, conceptual and numerical questions with model answers."}, {"title": "Mock Tests", "topic": "Tools", "url": "mock.html", "keywords": "Timed module-wise and mixed mock examinations."}, {"title": "Revision Center", "topic": "Tools", "url": "revision.html", "keywords": "Formula sheet, cheat sheets, comparison tables, common mistakes."}, {"title": "Glossary", "topic": "Tools", "url": "glossary.html", "keywords": "Every term in the syllabus, defined."}];</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

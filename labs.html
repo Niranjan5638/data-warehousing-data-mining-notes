@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Labs · DWM</title>
+<meta name="description" content="Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-page="labs">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">DWM<span>.</span>Notes</a>
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="topics/module-1.html">Module 1</a>
+      <a href="topics/module-2.html">Module 2</a>
+      <a href="topics/module-3.html">Module 3</a>
+      <a href="labs.html">Labs</a>
+      <a href="sql.html">SQL</a>
+      <a href="practice.html">Questions</a>
+      <a href="revision.html">Revision</a>
+    </nav>
+    <div class="searchbox">
+      <input id="search-input" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search">
+      <div class="searchresults" id="search-results"></div>
+    </div>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Contents">
+<div class="side-group">Start</div>
+<a href="index.html">Dashboard</a>
+<div class="side-group">Module 1 — Data Warehousing and Business Analysis</div>
+<a href="topics/module-1.html"><strong>M1 overview</strong></a>
+<a href="topics/module-1.html#overview">Module 1 — Data Warehousing Foundations</a>
+<a href="topics/module-1.html#intro">1. Introduction to Data Warehousing</a>
+<a href="topics/module-1.html#components">2. Components of a Data Warehouse</a>
+<a href="topics/module-1.html#building">3. Building a Data Warehouse</a>
+<a href="topics/module-1.html#architecture">4. Data Warehouse Architecture</a>
+<a href="topics/module-1.html#schemas">5. DBMS Schemas for Decision Support</a>
+<a href="topics/module-1.html#etl">6. Data Extraction, Cleanup and Transformation Tools</a>
+<a href="topics/module-1.html#metadata">7. Metadata</a>
+<a href="topics/module-1.html#reporting">8. Reporting, Query Tools and Applications</a>
+<a href="topics/module-1.html#olap">9. OLAP and Multidimensional Data Analysis</a>
+<div class="side-group">Module 2 — Data Mining and Preprocessing</div>
+<a href="topics/module-2.html"><strong>M2 overview</strong></a>
+<a href="topics/module-2.html#overview">Module 2 — Overview and Roadmap</a>
+<a href="topics/module-2.html#intro-dm">1. Introduction and Functionalities of Data Mining</a>
+<a href="topics/module-2.html#preprocessing">2. Data Preprocessing</a>
+<a href="topics/module-2.html#cleaning">3. Data Cleaning</a>
+<a href="topics/module-2.html#integration">4. Data Integration and Transformation</a>
+<a href="topics/module-2.html#reduction">5. Data Reduction</a>
+<a href="topics/module-2.html#discretization">6. Data Discretization and Concept Hierarchy Generation</a>
+<a href="topics/module-2.html#dm-architecture">7. Architecture of a Typical Data Mining System</a>
+<a href="topics/module-2.html#dm-classification">8. Classification of Data Mining Systems</a>
+<a href="topics/module-2.html#association">9. Association Rule Mining</a>
+<div class="side-group">Module 3 — Classification and Prediction</div>
+<a href="topics/module-3.html"><strong>M3 overview</strong></a>
+<a href="topics/module-3.html#overview">Module 3 — Overview and How to Use This Material</a>
+<a href="topics/module-3.html#intro-classification">1. Introduction: Classification versus Prediction</a>
+<a href="topics/module-3.html#issues">2. Issues Regarding Classification and Prediction</a>
+<a href="topics/module-3.html#decision-tree">3. Classification by Decision Tree Induction</a>
+<a href="topics/module-3.html#bayesian">4. Introduction to Bayesian Classification</a>
+<a href="topics/module-3.html#rule-based">5. Rule-Based Classification</a>
+<a href="topics/module-3.html#backprop">6. Classification by Back Propagation</a>
+<a href="topics/module-3.html#svm">7. Support Vector Machines</a>
+<a href="topics/module-3.html#associative">8. Associative Classification</a>
+<a href="topics/module-3.html#lazy">9. Lazy Learners: K-Nearest Neighbour Classification</a>
+<a href="topics/module-3.html#other-methods">10. Other Classification Methods</a>
+<a href="topics/module-3.html#prediction">11. Prediction: Regression and Forecasting</a>
+<a href="topics/module-3.html#accuracy-measures">12. Accuracy and Error Measures</a>
+<a href="topics/module-3.html#evaluation">13. Evaluating the Accuracy of a Classifier or Predictor</a>
+<a href="topics/module-3.html#ensembles">14. Ensemble Methods</a>
+<a href="topics/module-3.html#model-selection">15. Model Selection</a>
+<div class="side-group">Practice &amp; Tools</div>
+<a href="labs.html" class="active">Interactive Labs</a>
+<a href="sql.html">SQL Playground</a>
+<a href="practice.html">Question Bank</a>
+<a href="mock.html">Mock Tests</a>
+<a href="revision.html">Revision Center</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<div class="kicker">Practice &amp; Tools</div>
+<h1>Interactive Labs</h1>
+<p class="lede">Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN.</p>
+<p>Seven simulations, all running live in this page. Nothing here is an image. Each one is paired with the module section that explains it.</p>
+
+<h2 id="arch">1 · Data warehouse architecture explorer</h2>
+<p>Click any box. The panel underneath explains what that component does and what flows through it. Read this alongside <a href="topics/module-1.html#architecture">Module 1 §4</a>.</p>
+
+<div class="viz" id="viz-arch">
+  <div class="viz-head"><h3>Architecture</h3></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="olap">2 · OLAP cube simulator</h2>
+<p>A cube of sales by product, city and year. Roll-up aggregates a dimension away; drill-down restores it; pivot swaps the axes; slice fixes one dimension to a single value. Watch the grand total stay constant while the shape of the table changes — that is the point of a cube. Theory: <a href="topics/module-1.html#olap">Module 1 §9</a>.</p>
+
+<div class="viz" id="viz-olap">
+  <div class="viz-head"><h3>Sales cube</h3><div class="viz-controls"></div></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="apriori">3 · Apriori visualizer</h2>
+<p>Drag the support slider down and watch the candidate sets grow; drag it up and watch them collapse. The pruning line in each level is the Apriori property doing its work — candidates with an infrequent subset are removed before the database is ever scanned. Theory: <a href="topics/module-2.html#association">Module 2 §9</a>.</p>
+
+<div class="viz" id="viz-apriori">
+  <div class="viz-head"><h3>Apriori</h3><div class="viz-controls"></div></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="tree">4 · Decision tree lab — entropy and information gain</h2>
+<p>Every number is computed live from the 14-row Play Tennis table. The attribute with the largest gain is the correct root. Change nothing and check that you get 0.2467 for Outlook. Theory: <a href="topics/module-3.html#decision-tree">Module 3 §3</a>.</p>
+
+<div class="viz" id="viz-tree">
+  <div class="viz-head"><h3>Information gain</h3></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="bayes">5 · Naive Bayes calculator</h2>
+<p>Choose the four attribute values and read every conditional probability, both unnormalised scores and the normalised posterior. Turn Laplace smoothing on and watch a zero become a small number. Theory: <a href="topics/module-3.html#bayesian">Module 3 §4</a>.</p>
+
+<div class="viz" id="viz-bayes">
+  <div class="viz-head"><h3>Posterior probability</h3><div class="viz-controls"></div></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="svm">6 · SVM visualizer</h2>
+<p>Click inside the plot to add a point of the selected class. The solid line is the decision boundary; the two faint lines are the margins; large circles are support vectors — the only points that determine the boundary. Try placing one outlier and watch the margin narrow. Theory: <a href="topics/module-3.html#svm">Module 3 §7</a>.</p>
+
+<div class="viz" id="viz-svm">
+  <div class="viz-head"><h3>Maximum margin</h3><div class="viz-controls"></div></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="knn">7 · KNN explorer</h2>
+<p>Click anywhere to move the query point, then change k. At k = 1 the prediction flips with the nearest single point; at k = 7 it settles on the majority of the whole neighbourhood. Theory: <a href="topics/module-3.html#lazy">Module 3 §9</a>.</p>
+
+<div class="viz" id="viz-knn">
+  <div class="viz-head"><h3>Nearest neighbours</h3><div class="viz-controls"></div></div>
+  <div class="viz-stage"></div>
+  <div class="viz-log"></div>
+</div>
+
+<h2 id="offline">Dependencies</h2>
+<p>All seven labs are plain JavaScript with no library and work offline once the page is cached. The site's only external dependencies are Google Fonts (typography), MathJax (equations) and, on the SQL page only, sql.js. Each degrades gracefully if unreachable.</p>
+<nav class="pager" aria-label="Page navigation">
+<a href="topics/module-3.html"><span class="dir">← Previous</span><span class="ttl">M3 · Classification and Prediction</span></a>
+<a class="next" href="sql.html"><span class="dir">Next →</span><span class="ttl">SQL Playground</span></a>
+</nav>
+<footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)">
+  <p style="margin:0 0 6px"><strong style="color:var(--ink-2)">Data Warehousing and Data Mining</strong> — complete class notes and examination platform, built from the course syllabus, the lecture decks, and Han &amp; Kamber with Berson &amp; Smith as references.</p>
+  <p style="margin:0">Progress is stored in this browser only. <a href="revision.html">Revision</a> · <a href="practice.html">Questions</a> · <a href="glossary.html">Glossary</a></p>
+</footer>
+</main>
+</div>
+<script>window.DWM_SEARCH = [{"title": "Learning Dashboard", "topic": "Home", "url": "index.html", "keywords": "progress dashboard overview"}, {"title": "M1 · Data Warehousing and Business Analysis", "topic": "Module 1", "url": "topics/module-1.html", "keywords": "Warehouse concepts, architecture, schemas, ETL, metadata, OLAP."}, {"title": "Module 1 — Data Warehousing Foundations", "topic": "M1", "url": "topics/module-1.html#overview", "keywords": "Module 1 — Data Warehousing Foundations"}, {"title": "1. Introduction to Data Warehousing", "topic": "M1", "url": "topics/module-1.html#intro", "keywords": "1. Introduction to Data Warehousing"}, {"title": "2. Components of a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#components", "keywords": "2. Components of a Data Warehouse"}, {"title": "3. Building a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#building", "keywords": "3. Building a Data Warehouse"}, {"title": "4. Data Warehouse Architecture", "topic": "M1", "url": "topics/module-1.html#architecture", "keywords": "4. Data Warehouse Architecture"}, {"title": "5. DBMS Schemas for Decision Support", "topic": "M1", "url": "topics/module-1.html#schemas", "keywords": "5. DBMS Schemas for Decision Support"}, {"title": "6. Data Extraction, Cleanup and Transformation Tools", "topic": "M1", "url": "topics/module-1.html#etl", "keywords": "6. Data Extraction, Cleanup and Transformation Tools"}, {"title": "7. Metadata", "topic": "M1", "url": "topics/module-1.html#metadata", "keywords": "7. Metadata"}, {"title": "8. Reporting, Query Tools and Applications", "topic": "M1", "url": "topics/module-1.html#reporting", "keywords": "8. Reporting, Query Tools and Applications"}, {"title": "9. OLAP and Multidimensional Data Analysis", "topic": "M1", "url": "topics/module-1.html#olap", "keywords": "9. OLAP and Multidimensional Data Analysis"}, {"title": "M2 · Data Mining and Preprocessing", "topic": "Module 2", "url": "topics/module-2.html", "keywords": "KDD, cleaning, transformation, reduction, discretisation, association rules."}, {"title": "Module 2 — Overview and Roadmap", "topic": "M2", "url": "topics/module-2.html#overview", "keywords": "Module 2 — Overview and Roadmap"}, {"title": "1. Introduction and Functionalities of Data Mining", "topic": "M2", "url": "topics/module-2.html#intro-dm", "keywords": "1. Introduction and Functionalities of Data Mining"}, {"title": "2. Data Preprocessing", "topic": "M2", "url": "topics/module-2.html#preprocessing", "keywords": "2. Data Preprocessing"}, {"title": "3. Data Cleaning", "topic": "M2", "url": "topics/module-2.html#cleaning", "keywords": "3. Data Cleaning"}, {"title": "4. Data Integration and Transformation", "topic": "M2", "url": "topics/module-2.html#integration", "keywords": "4. Data Integration and Transformation"}, {"title": "5. Data Reduction", "topic": "M2", "url": "topics/module-2.html#reduction", "keywords": "5. Data Reduction"}, {"title": "6. Data Discretization and Concept Hierarchy Generation", "topic": "M2", "url": "topics/module-2.html#discretization", "keywords": "6. Data Discretization and Concept Hierarchy Generation"}, {"title": "7. Architecture of a Typical Data Mining System", "topic": "M2", "url": "topics/module-2.html#dm-architecture", "keywords": "7. Architecture of a Typical Data Mining System"}, {"title": "8. Classification of Data Mining Systems", "topic": "M2", "url": "topics/module-2.html#dm-classification", "keywords": "8. Classification of Data Mining Systems"}, {"title": "9. Association Rule Mining", "topic": "M2", "url": "topics/module-2.html#association", "keywords": "9. Association Rule Mining"}, {"title": "M3 · Classification and Prediction", "topic": "Module 3", "url": "topics/module-3.html", "keywords": "Decision trees, Bayes, rules, backpropagation, SVM, KNN, evaluation, ensembles."}, {"title": "Module 3 — Overview and How to Use This Material", "topic": "M3", "url": "topics/module-3.html#overview", "keywords": "Module 3 — Overview and How to Use This Material"}, {"title": "1. Introduction: Classification versus Prediction", "topic": "M3", "url": "topics/module-3.html#intro-classification", "keywords": "1. Introduction: Classification versus Prediction"}, {"title": "2. Issues Regarding Classification and Prediction", "topic": "M3", "url": "topics/module-3.html#issues", "keywords": "2. Issues Regarding Classification and Prediction"}, {"title": "3. Classification by Decision Tree Induction", "topic": "M3", "url": "topics/module-3.html#decision-tree", "keywords": "3. Classification by Decision Tree Induction"}, {"title": "4. Introduction to Bayesian Classification", "topic": "M3", "url": "topics/module-3.html#bayesian", "keywords": "4. Introduction to Bayesian Classification"}, {"title": "5. Rule-Based Classification", "topic": "M3", "url": "topics/module-3.html#rule-based", "keywords": "5. Rule-Based Classification"}, {"title": "6. Classification by Back Propagation", "topic": "M3", "url": "topics/module-3.html#backprop", "keywords": "6. Classification by Back Propagation"}, {"title": "7. Support Vector Machines", "topic": "M3", "url": "topics/module-3.html#svm", "keywords": "7. Support Vector Machines"}, {"title": "8. Associative Classification", "topic": "M3", "url": "topics/module-3.html#associative", "keywords": "8. Associative Classification"}, {"title": "9. Lazy Learners: K-Nearest Neighbour Classification", "topic": "M3", "url": "topics/module-3.html#lazy", "keywords": "9. Lazy Learners: K-Nearest Neighbour Classification"}, {"title": "10. Other Classification Methods", "topic": "M3", "url": "topics/module-3.html#other-methods", "keywords": "10. Other Classification Methods"}, {"title": "11. Prediction: Regression and Forecasting", "topic": "M3", "url": "topics/module-3.html#prediction", "keywords": "11. Prediction: Regression and Forecasting"}, {"title": "12. Accuracy and Error Measures", "topic": "M3", "url": "topics/module-3.html#accuracy-measures", "keywords": "12. Accuracy and Error Measures"}, {"title": "13. Evaluating the Accuracy of a Classifier or Predictor", "topic": "M3", "url": "topics/module-3.html#evaluation", "keywords": "13. Evaluating the Accuracy of a Classifier or Predictor"}, {"title": "14. Ensemble Methods", "topic": "M3", "url": "topics/module-3.html#ensembles", "keywords": "14. Ensemble Methods"}, {"title": "15. Model Selection", "topic": "M3", "url": "topics/module-3.html#model-selection", "keywords": "15. Model Selection"}, {"title": "Interactive Labs", "topic": "Tools", "url": "labs.html", "keywords": "Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN."}, {"title": "SQL Playground", "topic": "Tools", "url": "sql.html", "keywords": "Run real SQL against a sample warehouse in the browser."}, {"title": "Question Bank", "topic": "Tools", "url": "practice.html", "keywords": "Short, long, conceptual and numerical questions with model answers."}, {"title": "Mock Tests", "topic": "Tools", "url": "mock.html", "keywords": "Timed module-wise and mixed mock examinations."}, {"title": "Revision Center", "topic": "Tools", "url": "revision.html", "keywords": "Formula sheet, cheat sheets, comparison tables, common mistakes."}, {"title": "Glossary", "topic": "Tools", "url": "glossary.html", "keywords": "Every term in the syllabus, defined."}];</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

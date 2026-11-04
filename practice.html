@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question Bank · DWM</title>
+<meta name="description" content="Short, long, conceptual and numerical questions with model answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-page="practice">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">DWM<span>.</span>Notes</a>
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="topics/module-1.html">Module 1</a>
+      <a href="topics/module-2.html">Module 2</a>
+      <a href="topics/module-3.html">Module 3</a>
+      <a href="labs.html">Labs</a>
+      <a href="sql.html">SQL</a>
+      <a href="practice.html">Questions</a>
+      <a href="revision.html">Revision</a>
+    </nav>
+    <div class="searchbox">
+      <input id="search-input" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search">
+      <div class="searchresults" id="search-results"></div>
+    </div>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Contents">
+<div class="side-group">Start</div>
+<a href="index.html">Dashboard</a>
+<div class="side-group">Module 1 — Data Warehousing and Business Analysis</div>
+<a href="topics/module-1.html"><strong>M1 overview</strong></a>
+<a href="topics/module-1.html#overview">Module 1 — Data Warehousing Foundations</a>
+<a href="topics/module-1.html#intro">1. Introduction to Data Warehousing</a>
+<a href="topics/module-1.html#components">2. Components of a Data Warehouse</a>
+<a href="topics/module-1.html#building">3. Building a Data Warehouse</a>
+<a href="topics/module-1.html#architecture">4. Data Warehouse Architecture</a>
+<a href="topics/module-1.html#schemas">5. DBMS Schemas for Decision Support</a>
+<a href="topics/module-1.html#etl">6. Data Extraction, Cleanup and Transformation Tools</a>
+<a href="topics/module-1.html#metadata">7. Metadata</a>
+<a href="topics/module-1.html#reporting">8. Reporting, Query Tools and Applications</a>
+<a href="topics/module-1.html#olap">9. OLAP and Multidimensional Data Analysis</a>
+<div class="side-group">Module 2 — Data Mining and Preprocessing</div>
+<a href="topics/module-2.html"><strong>M2 overview</strong></a>
+<a href="topics/module-2.html#overview">Module 2 — Overview and Roadmap</a>
+<a href="topics/module-2.html#intro-dm">1. Introduction and Functionalities of Data Mining</a>
+<a href="topics/module-2.html#preprocessing">2. Data Preprocessing</a>
+<a href="topics/module-2.html#cleaning">3. Data Cleaning</a>
+<a href="topics/module-2.html#integration">4. Data Integration and Transformation</a>
+<a href="topics/module-2.html#reduction">5. Data Reduction</a>
+<a href="topics/module-2.html#discretization">6. Data Discretization and Concept Hierarchy Generation</a>
+<a href="topics/module-2.html#dm-architecture">7. Architecture of a Typical Data Mining System</a>
+<a href="topics/module-2.html#dm-classification">8. Classification of Data Mining Systems</a>
+<a href="topics/module-2.html#association">9. Association Rule Mining</a>
+<div class="side-group">Module 3 — Classification and Prediction</div>
+<a href="topics/module-3.html"><strong>M3 overview</strong></a>
+<a href="topics/module-3.html#overview">Module 3 — Overview and How to Use This Material</a>
+<a href="topics/module-3.html#intro-classification">1. Introduction: Classification versus Prediction</a>
+<a href="topics/module-3.html#issues">2. Issues Regarding Classification and Prediction</a>
+<a href="topics/module-3.html#decision-tree">3. Classification by Decision Tree Induction</a>
+<a href="topics/module-3.html#bayesian">4. Introduction to Bayesian Classification</a>
+<a href="topics/module-3.html#rule-based">5. Rule-Based Classification</a>
+<a href="topics/module-3.html#backprop">6. Classification by Back Propagation</a>
+<a href="topics/module-3.html#svm">7. Support Vector Machines</a>
+<a href="topics/module-3.html#associative">8. Associative Classification</a>
+<a href="topics/module-3.html#lazy">9. Lazy Learners: K-Nearest Neighbour Classification</a>
+<a href="topics/module-3.html#other-methods">10. Other Classification Methods</a>
+<a href="topics/module-3.html#prediction">11. Prediction: Regression and Forecasting</a>
+<a href="topics/module-3.html#accuracy-measures">12. Accuracy and Error Measures</a>
+<a href="topics/module-3.html#evaluation">13. Evaluating the Accuracy of a Classifier or Predictor</a>
+<a href="topics/module-3.html#ensembles">14. Ensemble Methods</a>
+<a href="topics/module-3.html#model-selection">15. Model Selection</a>
+<div class="side-group">Practice &amp; Tools</div>
+<a href="labs.html">Interactive Labs</a>
+<a href="sql.html">SQL Playground</a>
+<a href="practice.html" class="active">Question Bank</a>
+<a href="mock.html">Mock Tests</a>
+<a href="revision.html">Revision Center</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<div class="kicker">Practice &amp; Tools</div>
+<h1>Question Bank</h1>
+<p class="lede">Short, long, conceptual and numerical questions with model answers.</p>
+<p>45 multiple-choice questions across the three modules, each with the reasoning behind the answer rather than just the letter. Filter by module or difficulty, attempt the question, then read the explanation.</p>
+
+<div class="sqlbar" style="margin:18px 0">
+  <label style="font-size:13px;color:var(--ink-3)">Module</label>
+  <select id="qb-module">
+    <option value="all">All modules</option>
+    <option value="1">Module 1 — Warehousing</option>
+    <option value="2">Module 2 — Data Mining</option>
+    <option value="3">Module 3 — Classification</option>
+  </select>
+  <label style="font-size:13px;color:var(--ink-3)">Difficulty</label>
+  <select id="qb-diff">
+    <option value="all">All levels</option>
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+  <span id="qb-stats" class="sql-note"></span>
+</div>
+
+<div id="qb-root"></div>
+
+<h2 id="written">Written questions with model answers</h2>
+
+<p>These are the long-form questions. Write your answer first, then open the model answer and compare structure, not just content — the marks in this subject are usually in the structure.</p>
+
+<h2 id="q-m1">Module 1</h2>
+
+<details>
+<summary>Explain the four characteristics of a data warehouse, with an example of each. (8 marks)</summary>
+<div class="details-body">
+<p><strong>Subject-oriented.</strong> The warehouse is organised around subjects such as customer, product or sales rather than around the applications that produce the data. A bank's warehouse holds one customer record integrating the savings, loan and credit-card systems, whereas each source system holds only its own fragment.</p>
+<p><strong>Integrated.</strong> Data from sources with different codes, units and naming is resolved into one consistent representation. If one system stores gender as M/F, another as 0/1 and a third as Male/Female, the warehouse stores a single encoding.</p>
+<p><strong>Time-variant.</strong> Every record carries a time element and the warehouse holds history rather than only the current state. A customer's address is kept with validity dates so a sale from 2023 can be attributed to the address held in 2023.</p>
+<p><strong>Non-volatile.</strong> Data is loaded and queried but not updated or deleted in place. Corrections arrive as new loads; this is what makes consistent historical reporting possible.</p>
+<p>Close with the consequence: these four properties are exactly what makes OLAP queries fast and repeatable, and they are exactly what an OLTP system does not provide.</p>
+</div>
+</details>
+
+<details>
+<summary>Compare a star schema with a snowflake schema. When would you choose each? (8 marks)</summary>
+<div class="details-body">
+<p>Draw both: a star has one fact table joined directly to fully denormalised dimension tables; a snowflake normalises each dimension into a chain of related tables.</p>
+<p><strong>Star.</strong> Fewer joins, so faster queries and simpler SQL for business users. Costs more storage because dimension attributes repeat. Best when query performance matters and dimension hierarchies are shallow.</p>
+<p><strong>Snowflake.</strong> Saves space and removes redundancy, and enforces consistency of dimension values because each attribute is stored once. Costs extra joins on every query and makes the schema harder to navigate. Best when dimensions are large with deep hierarchies, or storage is constrained.</p>
+<p>Mention that most modern warehouses use a star and accept the redundancy, because storage is cheap and join cost is not.</p>
+</div>
+</details>
+
+<details>
+<summary>What is a slowly changing dimension? Describe Types 1, 2 and 3 with an example. (8 marks)</summary>
+<div class="details-body">
+<p>A dimension attribute that changes occasionally but not on a schedule. The three standard treatments:</p>
+<p><strong>Type 1 — overwrite.</strong> The old value is lost. Simple and space-efficient, but history is destroyed, so past reports change retroactively when re-run.</p>
+<p><strong>Type 2 — add a row.</strong> A new dimension row with a new surrogate key and effective-from/effective-to dates, plus a current-flag. Past fact rows still point at the old key, so history is preserved and can be reported by the attribute value at the time of the event. This is the standard choice when history matters.</p>
+<p><strong>Type 3 — add a column.</strong> Keep a previous-value column alongside the current one. Preserves exactly one prior value, so it handles a single change but not a sequence.</p>
+<p>Example throughout: a customer moves from Mumbai to Delhi. Type 1 loses the Mumbai period, Type 2 keeps both with dates, Type 3 keeps current and previous city only.</p>
+</div>
+</details>
+
+<details>
+<summary>Explain roll-up, drill-down, slice, dice and pivot with a sales cube example. (10 marks)</summary>
+<div class="details-body">
+<p>Define the cube first: dimensions product, city, time; measure revenue.</p>
+<p><strong>Roll-up</strong> aggregates along a hierarchy or removes a dimension. Sales by month rolled up to sales by year; or the city dimension removed entirely, giving total revenue per product.</p>
+<p><strong>Drill-down</strong> is the inverse: from year to quarter to month, showing finer detail.</p>
+<p><strong>Slice</strong> fixes one dimension to a single value, producing a sub-cube — for example all sales where year = 2025.</p>
+<p><strong>Dice</strong> fixes two or more dimensions to sets of values — for example city in {Mumbai, Delhi} and product in {Laptop, Phone}, producing a smaller sub-cube.</p>
+<p><strong>Pivot</strong> rotates the presentation: product on rows and city on columns becomes city on rows and product on columns. The data is unchanged; only the view rotates.</p>
+<p>Finish with the key insight: the grand total is invariant under all five operations. They change the shape of the answer, not the total.</p>
+</div>
+</details>
+
+<h2 id="q-m2">Module 2</h2>
+
+<details>
+<summary>Given a transaction database, run Apriori with minimum support 40% and generate all frequent itemsets. (12 marks)</summary>
+<div class="details-body">
+<p>Structure the answer as a strict sequence, because that is how the marks are allocated:</p>
+<ol>
+<li>State the transaction count and convert minimum support to a count.</li>
+<li>List C1 with counts, then L1 after removing items below the threshold.</li>
+<li>Join L1 to form C2, count each pair, then L2.</li>
+<li>Join L2 to form C3. <strong>Show the prune step</strong> — cross out any 3-itemset with an infrequent 2-subset, and say explicitly that it is discarded without being counted. This is where most answers lose marks.</li>
+<li>Count the surviving candidates, produce L3, and continue until no candidates survive.</li>
+<li>State the final frequent itemsets.</li>
+</ol>
+<p>Then generate rules from each frequent itemset of size two or more: for every non-empty proper subset X, confidence = support(X ∪ Y) / support(X), lift = confidence / support(Y). Tabulate them.</p>
+<p>Conclude by identifying rules with lift below 1 and explaining that they are negatively correlated despite possibly high confidence.</p>
+</div>
+</details>
+
+<details>
+<summary>Explain the Apriori property and why it makes the algorithm efficient. (6 marks)</summary>
+<div class="details-body">
+<p><strong>Statement.</strong> If an itemset is frequent, then every subset of it is also frequent. Equivalently — and this is the form used in the algorithm — if an itemset is infrequent, then every superset of it must be infrequent.</p>
+<p><strong>Proof.</strong> Support is anti-monotone: if X ⊆ Y then every transaction containing Y also contains X, so support(Y) ≤ support(X). If support(X) is below the threshold then support(Y) is at most that, so it is below the threshold too.</p>
+<p><strong>Why it helps.</strong> It gives two prunings. In candidate generation, no (k+1)-itemset is generated unless all its k-subsets are frequent. In candidate pruning, a generated candidate is discarded before counting if any k-subset is not in L(k). Both avoid scanning the database for itemsets that cannot possibly qualify, which is what turns an exponential search into something tractable on real data.</p>
+</div>
+</details>
+
+<details>
+<summary>Compare Apriori, FP-Growth and ECLAT. (8 marks)</summary>
+<div class="details-body">
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>Apriori</th><th>FP-Growth</th><th>ECLAT</th></tr></thead>
+<tbody>
+<tr><td>Idea</td><td>Generate candidates, then test against the database</td><td>Compress the database into an FP-tree, then mine recursively</td><td>Intersect transaction-id lists</td></tr>
+<tr><td>Database scans</td><td>One per level — many</td><td>Two</td><td>One</td></tr>
+<tr><td>Candidate generation</td><td>Yes, the main cost</td><td>None</td><td>None</td></tr>
+<tr><td>Memory</td><td>Low</td><td>Tree must fit in memory</td><td>Tid lists can be large</td></tr>
+<tr><td>Best when</td><td>Small data, teaching, simple implementation</td><td>Dense data with long frequent patterns</td><td>Sparse data, short transactions</td></tr>
+</tbody></table></div>
+<p>Close with the trade-off sentence: Apriori is simple but scan-heavy, FP-Growth removes the scans at the cost of memory, and ECLAT replaces scans with set intersections.</p>
+</div>
+</details>
+
+<h2 id="q-m3">Module 3</h2>
+
+<details>
+<summary>Construct a decision tree for the Play Tennis dataset using information gain. Show all computations. (15 marks)</summary>
+<div class="details-body">
+<p>Non-negotiable structure:</p>
+<ol>
+<li>Class counts: 9 Yes, 5 No. Root entropy 0.9403 with the logarithms shown.</li>
+<li>For each of the four attributes, a branch table giving count, Yes, No and entropy per branch, then the weighted sum, then the gain. Four separate blocks.</li>
+<li>A summary table ranking the attributes by gain; state that Outlook wins at 0.2467.</li>
+<li>Recurse on one branch in full — Sunny, where Humidity gives a gain of 0.9710 because both resulting branches are pure.</li>
+<li>State the stopping condition: Overcast is already pure, so it becomes a leaf at depth 1.</li>
+<li>Draw the final tree with every leaf labelled.</li>
+</ol>
+<p>Add the Gini calculation for the same root split as a comparison (0.4592 → 0.3429, gain 0.1163) and note that the ranking is unchanged.</p>
+</div>
+</details>
+
+<details>
+<summary>Explain naive Bayes and classify a new instance. State the independence assumption and its consequences. (10 marks)</summary>
+<div class="details-body">
+<p>Write Bayes' theorem, then label each term — posterior, likelihood, prior, evidence. Note that the evidence is identical for every class, so classification only needs the numerator.</p>
+<p>State the assumption: features are conditionally independent given the class, so the joint likelihood factorises into a product of one-dimensional terms. Then show a full worked classification with the frequency tables, both unnormalised scores, and the normalised posterior.</p>
+<p><strong>Consequences.</strong> The model needs very little data because each feature is estimated independently; it is extremely fast. The assumption is almost always false — humidity and outlook are not independent — yet classification often still works, because only the ranking of the scores matters, not their exact values.</p>
+<p>Finish with the zero-frequency problem and Laplace smoothing.</p>
+</div>
+</details>
+
+<details>
+<summary>From a confusion matrix with TP = 40, FP = 10, FN = 15, TN = 35, compute accuracy, precision, recall and F1. Interpret. (8 marks)</summary>
+<div class="details-body">
+<p>Accuracy = (40+35)/100 = 0.750. Precision = 40/50 = 0.800. Recall = 40/55 = 0.727. F1 = 2(0.8)(0.727)/(1.527) = 0.762.</p>
+<p><strong>Interpretation.</strong> The model is more precise than it is sensitive: when it flags a positive it is usually right, but it misses about 27% of the true positives. F1 sits between the two, as it must, because it is their harmonic mean.</p>
+<p>Then say which matters here: for a screening problem recall matters more, so the threshold should be lowered at the cost of precision. For a spam filter the reverse. The metric is a domain decision, not a mathematical one.</p>
+</div>
+</details>
+
+<details>
+<summary>Why can accuracy be misleading, and what should replace it? (6 marks)</summary>
+<div class="details-body">
+<p>Accuracy weights both error types equally and ignores class balance. With 1% positives, always predicting negative scores 99% accuracy and catches nothing — recall 0, precision undefined.</p>
+<p>Replace it with precision and recall, or their harmonic mean F1, plus the full confusion matrix. For ranking problems use the ROC curve and AUC. For regression use MAE, RMSE and R² rather than any accuracy figure.</p>
+</div>
+</details>
+
+<script src="assets/questions.js"></script>
+<script src="assets/quiz.js"></script>
+<nav class="pager" aria-label="Page navigation">
+<a href="sql.html"><span class="dir">← Previous</span><span class="ttl">SQL Playground</span></a>
+<a class="next" href="mock.html"><span class="dir">Next →</span><span class="ttl">Mock Tests</span></a>
+</nav>
+<footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)">
+  <p style="margin:0 0 6px"><strong style="color:var(--ink-2)">Data Warehousing and Data Mining</strong> — complete class notes and examination platform, built from the course syllabus, the lecture decks, and Han &amp; Kamber with Berson &amp; Smith as references.</p>
+  <p style="margin:0">Progress is stored in this browser only. <a href="revision.html">Revision</a> · <a href="practice.html">Questions</a> · <a href="glossary.html">Glossary</a></p>
+</footer>
+</main>
+</div>
+<script>window.DWM_SEARCH = [{"title": "Learning Dashboard", "topic": "Home", "url": "index.html", "keywords": "progress dashboard overview"}, {"title": "M1 · Data Warehousing and Business Analysis", "topic": "Module 1", "url": "topics/module-1.html", "keywords": "Warehouse concepts, architecture, schemas, ETL, metadata, OLAP."}, {"title": "Module 1 — Data Warehousing Foundations", "topic": "M1", "url": "topics/module-1.html#overview", "keywords": "Module 1 — Data Warehousing Foundations"}, {"title": "1. Introduction to Data Warehousing", "topic": "M1", "url": "topics/module-1.html#intro", "keywords": "1. Introduction to Data Warehousing"}, {"title": "2. Components of a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#components", "keywords": "2. Components of a Data Warehouse"}, {"title": "3. Building a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#building", "keywords": "3. Building a Data Warehouse"}, {"title": "4. Data Warehouse Architecture", "topic": "M1", "url": "topics/module-1.html#architecture", "keywords": "4. Data Warehouse Architecture"}, {"title": "5. DBMS Schemas for Decision Support", "topic": "M1", "url": "topics/module-1.html#schemas", "keywords": "5. DBMS Schemas for Decision Support"}, {"title": "6. Data Extraction, Cleanup and Transformation Tools", "topic": "M1", "url": "topics/module-1.html#etl", "keywords": "6. Data Extraction, Cleanup and Transformation Tools"}, {"title": "7. Metadata", "topic": "M1", "url": "topics/module-1.html#metadata", "keywords": "7. Metadata"}, {"title": "8. Reporting, Query Tools and Applications", "topic": "M1", "url": "topics/module-1.html#reporting", "keywords": "8. Reporting, Query Tools and Applications"}, {"title": "9. OLAP and Multidimensional Data Analysis", "topic": "M1", "url": "topics/module-1.html#olap", "keywords": "9. OLAP and Multidimensional Data Analysis"}, {"title": "M2 · Data Mining and Preprocessing", "topic": "Module 2", "url": "topics/module-2.html", "keywords": "KDD, cleaning, transformation, reduction, discretisation, association rules."}, {"title": "Module 2 — Overview and Roadmap", "topic": "M2", "url": "topics/module-2.html#overview", "keywords": "Module 2 — Overview and Roadmap"}, {"title": "1. Introduction and Functionalities of Data Mining", "topic": "M2", "url": "topics/module-2.html#intro-dm", "keywords": "1. Introduction and Functionalities of Data Mining"}, {"title": "2. Data Preprocessing", "topic": "M2", "url": "topics/module-2.html#preprocessing", "keywords": "2. Data Preprocessing"}, {"title": "3. Data Cleaning", "topic": "M2", "url": "topics/module-2.html#cleaning", "keywords": "3. Data Cleaning"}, {"title": "4. Data Integration and Transformation", "topic": "M2", "url": "topics/module-2.html#integration", "keywords": "4. Data Integration and Transformation"}, {"title": "5. Data Reduction", "topic": "M2", "url": "topics/module-2.html#reduction", "keywords": "5. Data Reduction"}, {"title": "6. Data Discretization and Concept Hierarchy Generation", "topic": "M2", "url": "topics/module-2.html#discretization", "keywords": "6. Data Discretization and Concept Hierarchy Generation"}, {"title": "7. Architecture of a Typical Data Mining System", "topic": "M2", "url": "topics/module-2.html#dm-architecture", "keywords": "7. Architecture of a Typical Data Mining System"}, {"title": "8. Classification of Data Mining Systems", "topic": "M2", "url": "topics/module-2.html#dm-classification", "keywords": "8. Classification of Data Mining Systems"}, {"title": "9. Association Rule Mining", "topic": "M2", "url": "topics/module-2.html#association", "keywords": "9. Association Rule Mining"}, {"title": "M3 · Classification and Prediction", "topic": "Module 3", "url": "topics/module-3.html", "keywords": "Decision trees, Bayes, rules, backpropagation, SVM, KNN, evaluation, ensembles."}, {"title": "Module 3 — Overview and How to Use This Material", "topic": "M3", "url": "topics/module-3.html#overview", "keywords": "Module 3 — Overview and How to Use This Material"}, {"title": "1. Introduction: Classification versus Prediction", "topic": "M3", "url": "topics/module-3.html#intro-classification", "keywords": "1. Introduction: Classification versus Prediction"}, {"title": "2. Issues Regarding Classification and Prediction", "topic": "M3", "url": "topics/module-3.html#issues", "keywords": "2. Issues Regarding Classification and Prediction"}, {"title": "3. Classification by Decision Tree Induction", "topic": "M3", "url": "topics/module-3.html#decision-tree", "keywords": "3. Classification by Decision Tree Induction"}, {"title": "4. Introduction to Bayesian Classification", "topic": "M3", "url": "topics/module-3.html#bayesian", "keywords": "4. Introduction to Bayesian Classification"}, {"title": "5. Rule-Based Classification", "topic": "M3", "url": "topics/module-3.html#rule-based", "keywords": "5. Rule-Based Classification"}, {"title": "6. Classification by Back Propagation", "topic": "M3", "url": "topics/module-3.html#backprop", "keywords": "6. Classification by Back Propagation"}, {"title": "7. Support Vector Machines", "topic": "M3", "url": "topics/module-3.html#svm", "keywords": "7. Support Vector Machines"}, {"title": "8. Associative Classification", "topic": "M3", "url": "topics/module-3.html#associative", "keywords": "8. Associative Classification"}, {"title": "9. Lazy Learners: K-Nearest Neighbour Classification", "topic": "M3", "url": "topics/module-3.html#lazy", "keywords": "9. Lazy Learners: K-Nearest Neighbour Classification"}, {"title": "10. Other Classification Methods", "topic": "M3", "url": "topics/module-3.html#other-methods", "keywords": "10. Other Classification Methods"}, {"title": "11. Prediction: Regression and Forecasting", "topic": "M3", "url": "topics/module-3.html#prediction", "keywords": "11. Prediction: Regression and Forecasting"}, {"title": "12. Accuracy and Error Measures", "topic": "M3", "url": "topics/module-3.html#accuracy-measures", "keywords": "12. Accuracy and Error Measures"}, {"title": "13. Evaluating the Accuracy of a Classifier or Predictor", "topic": "M3", "url": "topics/module-3.html#evaluation", "keywords": "13. Evaluating the Accuracy of a Classifier or Predictor"}, {"title": "14. Ensemble Methods", "topic": "M3", "url": "topics/module-3.html#ensembles", "keywords": "14. Ensemble Methods"}, {"title": "15. Model Selection", "topic": "M3", "url": "topics/module-3.html#model-selection", "keywords": "15. Model Selection"}, {"title": "Interactive Labs", "topic": "Tools", "url": "labs.html", "keywords": "Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN."}, {"title": "SQL Playground", "topic": "Tools", "url": "sql.html", "keywords": "Run real SQL against a sample warehouse in the browser."}, {"title": "Question Bank", "topic": "Tools", "url": "practice.html", "keywords": "Short, long, conceptual and numerical questions with model answers."}, {"title": "Mock Tests", "topic": "Tools", "url": "mock.html", "keywords": "Timed module-wise and mixed mock examinations."}, {"title": "Revision Center", "topic": "Tools", "url": "revision.html", "keywords": "Formula sheet, cheat sheets, comparison tables, common mistakes."}, {"title": "Glossary", "topic": "Tools", "url": "glossary.html", "keywords": "Every term in the syllabus, defined."}];</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
