@@ -2,7 +2,9 @@
 
 A syllabus-mapped learning platform for **DS-F-1003, Data Warehousing and Mining** (M.Tech in Data Science, Semester I, Department of Information Technology, IIIT Bhopal).
 
-**Live site:** https://niranjan5638.github.io/dwdm-portal/
+**Live site:** https://niranjan5638.github.io/data-warehousing-data-mining-notes/
+
+**Repository:** https://github.com/Niranjan5638/data-warehousing-data-mining-notes (served from the `main` branch root by GitHub Pages). The previous version of that site is preserved on the branch `backup-before-dwdm-portal-2026-12-09`.
 
 Everything is static: plain HTML, CSS and JavaScript with no build step, no framework and no external CDN. Open `index.html` in any modern browser, or serve the folder with any static file server.
 
@@ -133,14 +135,16 @@ The repository also ships `tools/render-check.js`, which drives the page through
 
 ## Deployment
 
-The site is deployed with **GitHub Pages** from the `main` branch root. Because it is fully static, any static host works (Netlify, Cloudflare Pages, Vercel, an S3 bucket, an nginx directory).
+The site is deployed with **GitHub Pages** from the `main` branch root of `data-warehousing-data-mining-notes`. Because it is fully static, any static host works (Netlify, Cloudflare Pages, Vercel, an S3 bucket, an nginx directory).
 
 ```bash
-git clone https://github.com/Niranjan5638/dwdm-portal.git
-cd dwdm-portal
+git clone https://github.com/Niranjan5638/data-warehousing-data-mining-notes.git
+cd data-warehousing-data-mining-notes
 # edit, then
 git add -A && git commit -m "content: …" && git push
 ```
+
+The empty `.nojekyll` file stops GitHub Pages from running Jekyll, so files are served exactly as committed.
 
 Pages rebuilds automatically within about a minute. No secrets, tokens or environment variables are required — there is no build step and no backend.
 
