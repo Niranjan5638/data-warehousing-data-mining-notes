@@ -1,191 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learning Dashboard · DWM</title>
-<meta name="description" content="Data Warehousing and Data Mining — complete class notes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Warehousing and Data Mining — DS-F-1003 · IIIT Bhopal</title>
+<meta name="description" content="Interactive study portal for Data Warehousing and Data Mining (DS-F-1003, M.Tech Data Science, IIIT Bhopal): syllabus-mapped notes, solved numericals, interactive labs, question bank, formula sheet, glossary and revision centre.">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cellipse cx='32' cy='19' rx='16' ry='6' fill='%234f5ee0'/%3E%3Cpath d='M16 19v11c0 3.3 7.2 6 16 6s16-2.7 16-6V19' fill='none' stroke='%2312a396' stroke-width='4'/%3E%3Cpath d='M16 30v11c0 3.3 7.2 6 16 6s16-2.7 16-6V30' fill='none' stroke='%2312a396' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
-<script>
-  window.MathJax = {
-    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
-    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
-  };
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body data-page="home">
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="index.html">DWM<span>.</span>Notes</a>
-    <nav class="topnav">
-      <a href="index.html">Home</a>
-      <a href="topics/module-1.html">Module 1</a>
-      <a href="topics/module-2.html">Module 2</a>
-      <a href="topics/module-3.html">Module 3</a>
-      <a href="labs.html">Labs</a>
-      <a href="sql.html">SQL</a>
-      <a href="practice.html">Questions</a>
-      <a href="revision.html">Revision</a>
-    </nav>
-    <div class="searchbox">
-      <input id="search-input" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search">
-      <div class="searchresults" id="search-results"></div>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">DW</div>
+      <div>
+        <b>DW&amp;DM Portal</b>
+        <span>DS-F-1003 · IIIT Bhopal</span>
+      </div>
     </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      M.Tech Data Science · Semester I<br>
+      Progress is saved in this browser.
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <button class="searchbtn" id="searchBtn" aria-label="Search the portal">
+        <span aria-hidden="true">⌕</span><span>Search topics, formulas, glossary…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="topbar-right">
+        <div class="pill-progress" title="Overall syllabus completion">
+          <span>Progress</span>
+          <div class="pbar"><i id="topBar" style="width:0%"></i></div>
+          <b id="topPct">0%</b>
+        </div>
+        <a class="icon-btn" href="#/progress" title="My progress" aria-label="My progress">◔</a>
+      </div>
+    </header>
+
+    <main class="content" id="view" tabindex="-1"></main>
+
+    <footer class="site-foot">
+      <div class="in">
+        <span>Data Warehousing and Data Mining · course DS-F-1003 · M.Tech Data Science, IIIT Bhopal.</span>
+        <span>Study aid built from the course syllabus and the prescribed textbooks. <a href="#/references">References</a></span>
+      </div>
+    </footer>
   </div>
-</header>
-<div class="shell">
-<nav class="sidebar" aria-label="Contents">
-<div class="side-group">Start</div>
-<a href="index.html" class="active">Dashboard</a>
-<div class="side-group">Module 1 — Data Warehousing and Business Analysis</div>
-<a href="topics/module-1.html"><strong>M1 overview</strong></a>
-<a href="topics/module-1.html#overview">Module 1 — Data Warehousing Foundations</a>
-<a href="topics/module-1.html#intro">1. Introduction to Data Warehousing</a>
-<a href="topics/module-1.html#components">2. Components of a Data Warehouse</a>
-<a href="topics/module-1.html#building">3. Building a Data Warehouse</a>
-<a href="topics/module-1.html#architecture">4. Data Warehouse Architecture</a>
-<a href="topics/module-1.html#schemas">5. DBMS Schemas for Decision Support</a>
-<a href="topics/module-1.html#etl">6. Data Extraction, Cleanup and Transformation Tools</a>
-<a href="topics/module-1.html#metadata">7. Metadata</a>
-<a href="topics/module-1.html#reporting">8. Reporting, Query Tools and Applications</a>
-<a href="topics/module-1.html#olap">9. OLAP and Multidimensional Data Analysis</a>
-<div class="side-group">Module 2 — Data Mining and Preprocessing</div>
-<a href="topics/module-2.html"><strong>M2 overview</strong></a>
-<a href="topics/module-2.html#overview">Module 2 — Overview and Roadmap</a>
-<a href="topics/module-2.html#intro-dm">1. Introduction and Functionalities of Data Mining</a>
-<a href="topics/module-2.html#preprocessing">2. Data Preprocessing</a>
-<a href="topics/module-2.html#cleaning">3. Data Cleaning</a>
-<a href="topics/module-2.html#integration">4. Data Integration and Transformation</a>
-<a href="topics/module-2.html#reduction">5. Data Reduction</a>
-<a href="topics/module-2.html#discretization">6. Data Discretization and Concept Hierarchy Generation</a>
-<a href="topics/module-2.html#dm-architecture">7. Architecture of a Typical Data Mining System</a>
-<a href="topics/module-2.html#dm-classification">8. Classification of Data Mining Systems</a>
-<a href="topics/module-2.html#association">9. Association Rule Mining</a>
-<div class="side-group">Module 3 — Classification and Prediction</div>
-<a href="topics/module-3.html"><strong>M3 overview</strong></a>
-<a href="topics/module-3.html#overview">Module 3 — Overview and How to Use This Material</a>
-<a href="topics/module-3.html#intro-classification">1. Introduction: Classification versus Prediction</a>
-<a href="topics/module-3.html#issues">2. Issues Regarding Classification and Prediction</a>
-<a href="topics/module-3.html#decision-tree">3. Classification by Decision Tree Induction</a>
-<a href="topics/module-3.html#bayesian">4. Introduction to Bayesian Classification</a>
-<a href="topics/module-3.html#rule-based">5. Rule-Based Classification</a>
-<a href="topics/module-3.html#backprop">6. Classification by Back Propagation</a>
-<a href="topics/module-3.html#svm">7. Support Vector Machines</a>
-<a href="topics/module-3.html#associative">8. Associative Classification</a>
-<a href="topics/module-3.html#lazy">9. Lazy Learners: K-Nearest Neighbour Classification</a>
-<a href="topics/module-3.html#other-methods">10. Other Classification Methods</a>
-<a href="topics/module-3.html#prediction">11. Prediction: Regression and Forecasting</a>
-<a href="topics/module-3.html#accuracy-measures">12. Accuracy and Error Measures</a>
-<a href="topics/module-3.html#evaluation">13. Evaluating the Accuracy of a Classifier or Predictor</a>
-<a href="topics/module-3.html#ensembles">14. Ensemble Methods</a>
-<a href="topics/module-3.html#model-selection">15. Model Selection</a>
-<div class="side-group">Practice &amp; Tools</div>
-<a href="labs.html">Interactive Labs</a>
-<a href="sql.html">SQL Playground</a>
-<a href="practice.html">Question Bank</a>
-<a href="mock.html">Mock Tests</a>
-<a href="revision.html">Revision Center</a>
-<a href="glossary.html">Glossary</a>
-</nav>
-<main style="max-width:1040px">
-<section class="hero">
-  <div class="kicker">Data Warehousing and Data Mining</div>
-  <h1>Complete Class Notes &amp; Exam Platform</h1>
-  <p class="lede">Three modules, thirty-three syllabus topics, seven interactive labs, a real SQL engine in your browser, and a question bank with worked answers. Everything on the syllabus, in the order it is taught, with every numerical shown step by step.</p>
-  <div class="hero-meta">
-    <span>3 modules</span>
-    <span>33 topics</span>
-    <span>7 interactive labs</span>
-    <span>45-question bank</span>
-    <span id="progress-count" data-total="3">0 of 3 modules complete</span>
-    <button class="reset-btn" id="reset-progress" type="button">Reset progress</button>
-  </div>
-  <p style="font-size:13px;color:var(--ink-3);margin:14px 0 0">Each module page has a <strong>Mark this module complete</strong> checkbox. Quiz scores are recorded separately. All progress is stored in this browser only — there is no account and nothing is sent anywhere.</p>
-</section>
-
-<h2 id="dashboard">Learning dashboard</h2>
-
-<div class="tablewrap"><table>
-<thead><tr><th>What you want to do</th><th>Where to go</th></tr></thead>
-<tbody>
-<tr><td>Learn the warehousing half from scratch</td><td><a href="topics/module-1.html">Module 1 — Data Warehousing and Business Analysis</a></td></tr>
-<tr><td>Learn preprocessing and association rules</td><td><a href="topics/module-2.html">Module 2 — Data Mining and Preprocessing</a></td></tr>
-<tr><td>Learn classification, prediction and evaluation</td><td><a href="topics/module-3.html">Module 3 — Classification and Prediction</a></td></tr>
-<tr><td>See a cube being sliced, or Apriori running</td><td><a href="labs.html">Interactive Labs</a></td></tr>
-<tr><td>Write actual SQL against a star schema</td><td><a href="sql.html">SQL Playground</a></td></tr>
-<tr><td>Practise exam questions with model answers</td><td><a href="practice.html">Question Bank</a></td></tr>
-<tr><td>Sit a timed test</td><td><a href="mock.html">Mock Tests</a></td></tr>
-<tr><td>Revise the night before</td><td><a href="revision.html">Revision Center</a></td></tr>
-</tbody></table></div>
-
-<p id="quiz-stat" style="font-size:13.5px;color:var(--ink-2)">No quizzes attempted yet</p>
-
-<h2 id="modules">The three modules</h2>
-
-<div class="grid">
-  <a class="card" href="topics/module-1.html" data-topic-id="topic-module-1">
-    <div class="cnum">Module 1</div>
-    <h3>Data Warehousing and Business Analysis</h3>
-    <p>Why warehouses exist, the four characteristics, architecture tiers, star and snowflake schemas, ETL, metadata, reporting and the five OLAP operations.</p>
-    <p style="margin-top:8px;font-size:12px;color:var(--ink-3)">9 topics · 18,000 words · 11 worked examples</p>
-  </a>
-  <a class="card" href="topics/module-2.html" data-topic-id="topic-module-2">
-    <div class="cnum">Module 2</div>
-    <h3>Data Mining and Preprocessing</h3>
-    <p>The KDD pipeline, cleaning and binning, the three normalisations, reduction, discretisation, system architecture, and association rule mining with a full Apriori trace.</p>
-    <p style="margin-top:8px;font-size:12px;color:var(--ink-3)">9 topics · 26,500 words · Apriori to L3</p>
-  </a>
-  <a class="card" href="topics/module-3.html" data-topic-id="topic-module-3">
-    <div class="cnum">Module 3</div>
-    <h3>Classification and Prediction</h3>
-    <p>Decision trees with full entropy and Gini traces, two solved naive Bayes problems, backpropagation, SVM, KNN, every accuracy measure, cross-validation, ensembles and model selection.</p>
-    <p style="margin-top:8px;font-size:12px;color:var(--ink-3)">15 topics · 29,800 words · 3 worked numericals per algorithm</p>
-  </a>
 </div>
 
-<h2 id="labs-list">Interactive labs</h2>
-
-<p>These are working simulations, not screenshots. Each one runs the algorithm in the browser and shows its intermediate state.</p>
-
-<div class="tablewrap"><table>
-<thead><tr><th>Lab</th><th>What you can do</th></tr></thead>
-<tbody>
-<tr><td>Architecture explorer</td><td>Click any component of a warehouse architecture and read what it does</td></tr>
-<tr><td>OLAP cube simulator</td><td>Roll up, drill down, slice, dice and pivot a live sales cube</td></tr>
-<tr><td>Apriori visualizer</td><td>Change support and confidence, watch C1 → L1 → C3 with pruning, see lift for every rule</td></tr>
-<tr><td>Decision tree lab</td><td>Entropy and information gain computed live for all four attributes on the Tennis data</td></tr>
-<tr><td>Naive Bayes calculator</td><td>Pick a query instance and read every conditional probability and the normalised posterior</td></tr>
-<tr><td>SVM visualizer</td><td>Click to add points, watch the maximum-margin boundary and the support vectors</td></tr>
-<tr><td>KNN explorer</td><td>Move the query point, change k, see the neighbourhood and the vote</td></tr>
-</tbody></table></div>
-
-<h2 id="howto">How to use this</h2>
-
-<ol>
-<li><strong>Read the module in order.</strong> Each topic builds on the one before it. Module 1 explains why the warehouse exists before Module 2 asks what to mine from it.</li>
-<li><strong>Open the matching lab while you read.</strong> Reading about a roll-up is much weaker than watching one change a table.</li>
-<li><strong>Do the numericals on paper first.</strong> Every worked example in the modules is fully stepped, so cover the solution and try it.</li>
-<li><strong>Sit a mock test cold.</strong> The mock engine samples the bank and marks you immediately.</li>
-<li><strong>Use the Revision Center last.</strong> Formula sheet, comparison tables and the mistakes people actually make.</li>
-</ol>
-
-<h2 id="scope">Scope and honesty</h2>
-
-<p>The coverage follows the three-module syllabus exactly: nine topics in Module 1, nine in Module 2, fifteen in Module 3. Nothing on the syllabus is left as a heading.</p>
-
-<p>Where the lecture material for this course was thin — star and snowflake schemas, Apriori and FP-Growth, and the whole of Module 3 beyond KNN — the content is built from Han and Kamber, <em>Data Mining: Concepts and Techniques</em>, and Berson and Smith, <em>Data Warehousing, Data Mining and OLAP</em>. Those sections are correct and complete but may not match your professor's emphasis, so cross-check anything that looks unfamiliar against your slides.</p>
-
-<p>Two honest limits. The SQL playground needs a network connection on first load because the SQLite engine is fetched from a CDN; everything else works offline once cached. And the SVM lab trains a linear classifier by gradient descent on hinge loss — it is a real maximum-margin demo but not a full quadratic-programming solver, so it will not reproduce the exact dual solution for a hand-computed problem.</p>
-<footer style="margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)">
-  <p style="margin:0">Built from the course syllabus and lecture decks, supplemented from Han &amp; Kamber and Berson &amp; Smith. Supplemented material is marked.</p>
-</footer>
-</main>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="box">
+    <input id="paletteInput" type="search" placeholder="Search 48 topics, formulas, glossary terms…" autocomplete="off" aria-label="Search query">
+    <div class="hits" id="paletteHits"></div>
+    <div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
 </div>
-<script>window.DWM_SEARCH = [{"title": "Learning Dashboard", "topic": "Home", "url": "index.html", "keywords": "progress dashboard overview"}, {"title": "M1 · Data Warehousing and Business Analysis", "topic": "Module 1", "url": "topics/module-1.html", "keywords": "Warehouse concepts, architecture, schemas, ETL, metadata, OLAP."}, {"title": "Module 1 — Data Warehousing Foundations", "topic": "M1", "url": "topics/module-1.html#overview", "keywords": "Module 1 — Data Warehousing Foundations"}, {"title": "1. Introduction to Data Warehousing", "topic": "M1", "url": "topics/module-1.html#intro", "keywords": "1. Introduction to Data Warehousing"}, {"title": "2. Components of a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#components", "keywords": "2. Components of a Data Warehouse"}, {"title": "3. Building a Data Warehouse", "topic": "M1", "url": "topics/module-1.html#building", "keywords": "3. Building a Data Warehouse"}, {"title": "4. Data Warehouse Architecture", "topic": "M1", "url": "topics/module-1.html#architecture", "keywords": "4. Data Warehouse Architecture"}, {"title": "5. DBMS Schemas for Decision Support", "topic": "M1", "url": "topics/module-1.html#schemas", "keywords": "5. DBMS Schemas for Decision Support"}, {"title": "6. Data Extraction, Cleanup and Transformation Tools", "topic": "M1", "url": "topics/module-1.html#etl", "keywords": "6. Data Extraction, Cleanup and Transformation Tools"}, {"title": "7. Metadata", "topic": "M1", "url": "topics/module-1.html#metadata", "keywords": "7. Metadata"}, {"title": "8. Reporting, Query Tools and Applications", "topic": "M1", "url": "topics/module-1.html#reporting", "keywords": "8. Reporting, Query Tools and Applications"}, {"title": "9. OLAP and Multidimensional Data Analysis", "topic": "M1", "url": "topics/module-1.html#olap", "keywords": "9. OLAP and Multidimensional Data Analysis"}, {"title": "M2 · Data Mining and Preprocessing", "topic": "Module 2", "url": "topics/module-2.html", "keywords": "KDD, cleaning, transformation, reduction, discretisation, association rules."}, {"title": "Module 2 — Overview and Roadmap", "topic": "M2", "url": "topics/module-2.html#overview", "keywords": "Module 2 — Overview and Roadmap"}, {"title": "1. Introduction and Functionalities of Data Mining", "topic": "M2", "url": "topics/module-2.html#intro-dm", "keywords": "1. Introduction and Functionalities of Data Mining"}, {"title": "2. Data Preprocessing", "topic": "M2", "url": "topics/module-2.html#preprocessing", "keywords": "2. Data Preprocessing"}, {"title": "3. Data Cleaning", "topic": "M2", "url": "topics/module-2.html#cleaning", "keywords": "3. Data Cleaning"}, {"title": "4. Data Integration and Transformation", "topic": "M2", "url": "topics/module-2.html#integration", "keywords": "4. Data Integration and Transformation"}, {"title": "5. Data Reduction", "topic": "M2", "url": "topics/module-2.html#reduction", "keywords": "5. Data Reduction"}, {"title": "6. Data Discretization and Concept Hierarchy Generation", "topic": "M2", "url": "topics/module-2.html#discretization", "keywords": "6. Data Discretization and Concept Hierarchy Generation"}, {"title": "7. Architecture of a Typical Data Mining System", "topic": "M2", "url": "topics/module-2.html#dm-architecture", "keywords": "7. Architecture of a Typical Data Mining System"}, {"title": "8. Classification of Data Mining Systems", "topic": "M2", "url": "topics/module-2.html#dm-classification", "keywords": "8. Classification of Data Mining Systems"}, {"title": "9. Association Rule Mining", "topic": "M2", "url": "topics/module-2.html#association", "keywords": "9. Association Rule Mining"}, {"title": "M3 · Classification and Prediction", "topic": "Module 3", "url": "topics/module-3.html", "keywords": "Decision trees, Bayes, rules, backpropagation, SVM, KNN, evaluation, ensembles."}, {"title": "Module 3 — Overview and How to Use This Material", "topic": "M3", "url": "topics/module-3.html#overview", "keywords": "Module 3 — Overview and How to Use This Material"}, {"title": "1. Introduction: Classification versus Prediction", "topic": "M3", "url": "topics/module-3.html#intro-classification", "keywords": "1. Introduction: Classification versus Prediction"}, {"title": "2. Issues Regarding Classification and Prediction", "topic": "M3", "url": "topics/module-3.html#issues", "keywords": "2. Issues Regarding Classification and Prediction"}, {"title": "3. Classification by Decision Tree Induction", "topic": "M3", "url": "topics/module-3.html#decision-tree", "keywords": "3. Classification by Decision Tree Induction"}, {"title": "4. Introduction to Bayesian Classification", "topic": "M3", "url": "topics/module-3.html#bayesian", "keywords": "4. Introduction to Bayesian Classification"}, {"title": "5. Rule-Based Classification", "topic": "M3", "url": "topics/module-3.html#rule-based", "keywords": "5. Rule-Based Classification"}, {"title": "6. Classification by Back Propagation", "topic": "M3", "url": "topics/module-3.html#backprop", "keywords": "6. Classification by Back Propagation"}, {"title": "7. Support Vector Machines", "topic": "M3", "url": "topics/module-3.html#svm", "keywords": "7. Support Vector Machines"}, {"title": "8. Associative Classification", "topic": "M3", "url": "topics/module-3.html#associative", "keywords": "8. Associative Classification"}, {"title": "9. Lazy Learners: K-Nearest Neighbour Classification", "topic": "M3", "url": "topics/module-3.html#lazy", "keywords": "9. Lazy Learners: K-Nearest Neighbour Classification"}, {"title": "10. Other Classification Methods", "topic": "M3", "url": "topics/module-3.html#other-methods", "keywords": "10. Other Classification Methods"}, {"title": "11. Prediction: Regression and Forecasting", "topic": "M3", "url": "topics/module-3.html#prediction", "keywords": "11. Prediction: Regression and Forecasting"}, {"title": "12. Accuracy and Error Measures", "topic": "M3", "url": "topics/module-3.html#accuracy-measures", "keywords": "12. Accuracy and Error Measures"}, {"title": "13. Evaluating the Accuracy of a Classifier or Predictor", "topic": "M3", "url": "topics/module-3.html#evaluation", "keywords": "13. Evaluating the Accuracy of a Classifier or Predictor"}, {"title": "14. Ensemble Methods", "topic": "M3", "url": "topics/module-3.html#ensembles", "keywords": "14. Ensemble Methods"}, {"title": "15. Model Selection", "topic": "M3", "url": "topics/module-3.html#model-selection", "keywords": "15. Model Selection"}, {"title": "Interactive Labs", "topic": "Tools", "url": "labs.html", "keywords": "Architecture explorer, OLAP cube, Apriori, decision tree, Bayes, SVM, KNN."}, {"title": "SQL Playground", "topic": "Tools", "url": "sql.html", "keywords": "Run real SQL against a sample warehouse in the browser."}, {"title": "Question Bank", "topic": "Tools", "url": "practice.html", "keywords": "Short, long, conceptual and numerical questions with model answers."}, {"title": "Mock Tests", "topic": "Tools", "url": "mock.html", "keywords": "Timed module-wise and mixed mock examinations."}, {"title": "Revision Center", "topic": "Tools", "url": "revision.html", "keywords": "Formula sheet, cheat sheets, comparison tables, common mistakes."}, {"title": "Glossary", "topic": "Tools", "url": "glossary.html", "keywords": "Every term in the syllabus, defined."}];</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/meta.js"></script>
+<script src="data/m1.js"></script>
+<script src="data/m2.js"></script>
+<script src="data/m3.js"></script>
+<script src="data/m4.js"></script>
+<script src="data/m5.js"></script>
+<script src="assets/labs.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
